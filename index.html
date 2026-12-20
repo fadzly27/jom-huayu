@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-2xl mx-auto px-4 py-5 space-y-5">
@@ -322,7 +322,7 @@
     Copied!
   </div>
 
-  <script src="audio/map.js?v=6"></script>
+  <script src="audio/map.js?v=7"></script>
   <script>
     // ==================== REAL MANDARIN MP3 AUDIO ====================
     const AUDIO_FILES = window.AUDIO_FILES || {};
@@ -693,10 +693,38 @@
       setTimeout(() => t.classList.add("opacity-0"), 2100);
     }
 
-    function recordPracticeSession() {
+    // ==================== GOOGLE SHEET LOGGER ====================
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwktaE4N1idJOltJRWTqNi9dD1zBaApIiQut4zPI99c3VfbZURBlY53tOftNCqh1rqmOA/exec";
+
+    function logToSheet(activity, details) {
+      if (!SHEET_WEBHOOK_URL) return;
+      try {
+        const nowMY = new Date().toLocaleString("en-GB", {
+          timeZone: "Asia/Kuala_Lumpur",
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", hour12: false
+        });
+        fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            timestamp: nowMY,
+            activity,
+            details,
+            streak: state.streak || 1,
+            learned: `${learned.size} / ${PHRASES.length}`,
+            sessions: state.sessions || 0
+          })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function recordPracticeSession(modeName, scoreText) {
       state.sessions = (state.sessions || 0) + 1;
       saveState();
       renderMotivation();
+      logToSheet("Finished Practice", `${modeName} (${scoreText})`);
     }
 
     function getCheerHtml(scoreText, restartFn, btnLabel) {
@@ -916,6 +944,14 @@
       else learned.add(id);
       saveState();
       updateProgress();
+
+    // Log app open once per browser session (avoids duplicate rows on refresh)
+    try {
+      if (!sessionStorage.getItem("dijaa_open_logged")) {
+        sessionStorage.setItem("dijaa_open_logged", "1");
+        logToSheet("Opened App", "Daily check-in");
+      }
+    } catch (e) {}
       renderPhrases();
     }
 
@@ -1271,7 +1307,7 @@
     function renderFlashcard() {
       const el = document.getElementById("flashcardStage");
       if (!fcQueue.length) {
-        recordPracticeSession();
+        recordPracticeSession("Flashcards", "10 / 10");
         el.innerHTML = getCheerHtml("10 / 10 Cards Done! 🎉", "initFlashcards()", "Start New 10-Card Deck");
         return;
       }
@@ -1329,6 +1365,14 @@
         learned.add(card.id);
         saveState();
         updateProgress();
+
+    // Log app open once per browser session (avoids duplicate rows on refresh)
+    try {
+      if (!sessionStorage.getItem("dijaa_open_logged")) {
+        sessionStorage.setItem("dijaa_open_logged", "1");
+        logToSheet("Opened App", "Daily check-in");
+      }
+    } catch (e) {}
       } else {
         fcQueue.push(card); // Spaced re-queue!
       }
@@ -1352,7 +1396,7 @@
     function renderQuiz() {
       const body = document.getElementById("quizBody");
       if (quizIdx >= quizItems.length) {
-        recordPracticeSession();
+        recordPracticeSession("Voice Quiz", `${quizScore} / ${quizItems.length}`);
         document.getElementById("quizCounter").textContent = "Done";
         body.innerHTML = getCheerHtml(`${quizScore} / ${quizItems.length}`, "initQuiz()", "New Randomized Quiz");
         return;
@@ -1398,6 +1442,14 @@
         learned.add(q.item.id);
         saveState();
         updateProgress();
+
+    // Log app open once per browser session (avoids duplicate rows on refresh)
+    try {
+      if (!sessionStorage.getItem("dijaa_open_logged")) {
+        sessionStorage.setItem("dijaa_open_logged", "1");
+        logToSheet("Opened App", "Daily check-in");
+      }
+    } catch (e) {}
       } else {
         saved.add(q.item.id);
         saveState();
@@ -1436,7 +1488,7 @@
     function renderToneDrill() {
       const body = document.getElementById("toneDrillBody");
       if (toneIdx >= toneItems.length) {
-        recordPracticeSession();
+        recordPracticeSession("Tone Ear Drill", `${toneScore} / ${toneItems.length}`);
         document.getElementById("toneCounter").textContent = "Done";
         body.innerHTML = getCheerHtml(`${toneScore} / ${toneItems.length}`, "initToneDrill()", "Practice Tones Again");
         return;
@@ -1507,7 +1559,7 @@
     function renderScenario() {
       const body = document.getElementById("scenarioBody");
       if (scIdx >= scItems.length) {
-        recordPracticeSession();
+        recordPracticeSession("Work Scenarios", `${scScore} / ${scItems.length}`);
         document.getElementById("scenarioCounter").textContent = "Done";
         body.innerHTML = getCheerHtml(`${scScore} / ${scItems.length}`, "initScenarios()", "New Scenario Set");
         return;
@@ -1577,6 +1629,14 @@
     renderDialogues();
     initFlashcards();
     updateProgress();
+
+    // Log app open once per browser session (avoids duplicate rows on refresh)
+    try {
+      if (!sessionStorage.getItem("dijaa_open_logged")) {
+        sessionStorage.setItem("dijaa_open_logged", "1");
+        logToSheet("Opened App", "Daily check-in");
+      }
+    } catch (e) {}
 
     // Register Service Worker for offline PWA support
     if ("serviceWorker" in navigator) {
