@@ -1,6 +1,18 @@
-const CACHE_NAME = "dijaa-mandarin-v10";
+const CACHE_NAME = "dijaa-mandarin-v11";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./tailwind.css?v=11",
+  "./styles.css?v=11",
+  "./audio/map.js?v=11",
+  "./manifest.webmanifest",
+  "./icon.svg"
+];
 
-self.addEventListener("install", () => {
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+  );
   self.skipWaiting();
 });
 
@@ -16,11 +28,12 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Cache-first for MP3 audio clips (fast & offline-ready)
-  if (url.pathname.endsWith(".mp3")) {
+  // Cache-first for MP3 audio clips & icons (instant + 100% offline)
+  if (url.pathname.endsWith(".mp3") || url.pathname.endsWith(".svg")) {
     event.respondWith(
-      caches.match(event.request).then((cached) => {
+      caches.match(event.request, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
         return fetch(event.request).then((res) => {
           if (res && res.status === 200) {
@@ -34,7 +47,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML, CSS, JS so updates always appear immediately
+  // Network-first for HTML/CSS/JS so updates appear immediately, with full offline fallback
   event.respondWith(
     fetch(event.request)
       .then((res) => {
@@ -44,6 +57,13 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === "navigate") {
+            return caches.match("./index.html", { ignoreSearch: true });
+          }
+        })
+      )
   );
 });
