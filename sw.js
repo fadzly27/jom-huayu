@@ -1,12 +1,13 @@
-const CACHE_NAME = "dijaa-mandarin-v11";
+const CACHE_NAME = "dijaa-mandarin-v12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./tailwind.css?v=11",
-  "./styles.css?v=11",
-  "./audio/map.js?v=11",
+  "./tailwind.css?v=12",
+  "./styles.css?v=12",
+  "./audio/map.js?v=12",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./apple-touch-icon.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -31,7 +32,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Cache-first for MP3 audio clips & icons (instant + 100% offline)
-  if (url.pathname.endsWith(".mp3") || url.pathname.endsWith(".svg")) {
+  if (url.pathname.endsWith(".mp3") || url.pathname.endsWith(".png") || url.pathname.endsWith(".svg")) {
     event.respondWith(
       caches.match(event.request, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
