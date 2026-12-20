@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-2xl mx-auto px-4 py-5 space-y-5">
@@ -322,7 +322,7 @@
     Copied!
   </div>
 
-  <script src="audio/map.js?v=5"></script>
+  <script src="audio/map.js?v=6"></script>
   <script>
     // ==================== REAL MANDARIN MP3 AUDIO ====================
     const AUDIO_FILES = window.AUDIO_FILES || {};
@@ -523,20 +523,22 @@
     // ==================== PERSISTED STATE & MOTIVATION ====================
     const STORAGE_KEY = "dijaa_mandarin_v1";
     const DAILY_QUOTES = [
-      "Every expert started at zero, Dijaa. Just 5 minutes today is already a win!",
-      "Don't worry about being perfect — trying in Mandarin already makes interviewers smile, Dijaa!",
-      "Small steps every day beat cramming once a week. You're doing great, Dijaa!",
-      "Your future self will thank you for showing up today. Keep going, Dijaa!",
-      "Even learning 3 new phrases today puts you ahead of yesterday. Jiāyóu, Dijaa!",
-      "Take a deep breath, sip some matcha, and enjoy learning at your own pace, Dijaa.",
-      "Confidence comes from practice, not perfection. One tap at a time, Dijaa!"
+      "5 minutes of Mandarin before scrolling TikTok, okay Dijaa? Deal? 😌",
+      "Iced matcha tastes way better after learning 3 new words, Dijaa. Trust the science 🍵",
+      "Look at you opening this app instead of procrastinating. Who even are you today, Dijaa?! 👏",
+      "Remember: 'mǎi' is buy, 'mài' is sell. Don't accidentally sell your boss during the interview, Dijaa 😂",
+      "No excuses today, Dijaa — even 'Nǐ hǎo' and 'Dǎbāo' count as progress 😌",
+      "Future rich, Mandarin-speaking Dijaa is watching you right now. Don't disappoint her 👀",
+      "Finish one quick round today and you officially earn a guilt-free matcha treat, Dijaa 🍵",
+      "Slowly lah, no rush — even native speakers took years to learn this. You got this, Dijaa!"
     ];
 
     const PRACTICE_CHEERS = [
-      "So proud of you, Dijaa! Every practice session makes your ear sharper and your voice more confident.",
-      "Awesome work, Dijaa! Showing up consistently is the real secret — you're getting closer to your dream job!",
-      "Yay, another session done! Even 5 minutes like this builds real memory, Dijaa. Keep it up!",
-      "You're doing amazing, Dijaa! Your Mandarin foundation is getting stronger every single round."
+      "Whoa, look at Dijaa actually finishing a practice round! Interviewers aren't ready for you 😌🍵",
+      "Okay smartypants Dijaa, we see that brain working! Go reward yourself with iced matcha now 🍵",
+      "Another round done! At this rate you'll be negotiating your salary in Mandarin soon, Dijaa 😂👏",
+      "Not bad at all, Dijaa! Your Mandarin ear is levelling up — keep this energy going 🔥",
+      "Boom, done! See, that wasn't even painful right, Dijaa? One step closer to that dream job 😌"
     ];
 
     const TONE_DRILL_POOL = [
@@ -672,7 +674,7 @@
 
     function renderMotivation() {
       const hr = new Date().getHours();
-      const greet = hr < 12 ? "Good morning, Dijaa 🍵" : hr < 18 ? "Good afternoon, Dijaa 🍵" : "Good evening, Dijaa 🍵";
+      const greet = hr < 12 ? "Morning Dijaa 🍵" : hr < 18 ? "Hey Dijaa 🍵" : "Still awake, Dijaa? 🍵";
       document.getElementById("dailyGreeting").textContent = greet;
       document.getElementById("streakBadge").textContent = `Day ${state.streak} Streak`;
       document.getElementById("sessionsBadge").textContent = `${state.sessions || 0} practiced`;

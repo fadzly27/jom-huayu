@@ -1,4 +1,4 @@
-const CACHE_NAME = "dijaa-mandarin-v5";
+const CACHE_NAME = "dijaa-mandarin-v6";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
