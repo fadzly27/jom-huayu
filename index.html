@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jom Huayu — Beginner Mandarin for Work in Malaysia</title>
+  <meta name="description" content="Free beginner-friendly Mandarin learning app for Malaysian job seekers. Learn tones, Pinyin, workplace phrases, interview scripts, and real dialogues with audio." />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jom Huayu" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-2xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Clean Top Header -->
+    <header class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-lg shrink-0">
+          华
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)] m-0 leading-tight">Jom Huayu</h1>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full soft-primary">Malaysia</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] m-0">Beginner Mandarin for Work in Malaysia</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="testVoiceBtn" type="button" onclick="testVoice()"
+          class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)] transition flex items-center gap-1.5">
+          <span>🔊</span>
+          <span class="hidden sm:inline">Test Voice</span>
+        </button>
+        <div class="px-3 py-2 rounded-xl soft-primary text-xs font-bold tabular-nums">
+          <span id="learnedCountBadge">0</span> / <span id="totalCountBadge">56</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-Tab Clean Navigation -->
+    <nav class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)]" role="tablist">
+      <button class="nav-btn py-2.5 px-1.5 rounded-xl text-xs font-semibold text-[var(--muted-foreground)] border border-transparent cursor-pointer transition text-center"
+              data-tab="home" role="tab" aria-selected="true">Home</button>
+      <button class="nav-btn py-2.5 px-1.5 rounded-xl text-xs font-semibold text-[var(--muted-foreground)] border border-transparent cursor-pointer transition text-center"
+              data-tab="basics" role="tab" aria-selected="false">Basics</button>
+      <button class="nav-btn py-2.5 px-1.5 rounded-xl text-xs font-semibold text-[var(--muted-foreground)] border border-transparent cursor-pointer transition text-center"
+              data-tab="phrases" role="tab" aria-selected="false">Phrases</button>
+      <button class="nav-btn py-2.5 px-1.5 rounded-xl text-xs font-semibold text-[var(--muted-foreground)] border border-transparent cursor-pointer transition text-center"
+              data-tab="speak" role="tab" aria-selected="false">Speak</button>
+      <button class="nav-btn py-2.5 px-1.5 rounded-xl text-xs font-semibold text-[var(--muted-foreground)] border border-transparent cursor-pointer transition text-center"
+              data-tab="practice" role="tab" aria-selected="false">Practice</button>
+    </nav>
+
+    <!-- ==================== TAB 1: HOME (ROADMAP & DAILY GOAL) ==================== -->
+    <section id="panel-home" class="tab-panel space-y-5">
+      <!-- Overall Progress Hero -->
+      <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-md">
+            <span class="text-xs font-semibold soft-success px-2.5 py-1 rounded-full inline-block">Zero → Job-Ready Curriculum</span>
+            <h2 class="text-base font-bold text-[var(--foreground)] pt-1 m-0">Learn Spoken Mandarin Step by Step</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+              Designed for anyone in Malaysia starting with zero Mandarin. Listen to real pronunciation, practice job interviews, and build daily habits in 5–10 minutes a day.
+            </p>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="overallPct" class="text-2xl font-bold text-[var(--primary)] tabular-nums">0%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Completed</div>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="overallBar" class="h-full bg-[var(--primary)] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="switchTab('basics')"
+            class="py-2.5 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90 transition">
+            Start Basics →
+          </button>
+          <button type="button" onclick="openPracticeMode('flashcards')"
+            class="py-2.5 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+            5-Min Flashcards
+          </button>
+          <button type="button" onclick="openSpeakMode('interview')"
+            class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+            Interview Prep
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Unit Structured Learning Path -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold text-[var(--foreground)] m-0">Your 6-Unit Learning Path</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">Progress saves automatically</span>
+        </div>
+        <div id="roadmapGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BASICS (TONES, PINYIN A-Z, SENTENCE PATTERNS) ==================== -->
+    <section id="panel-basics" class="tab-panel hidden space-y-4">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" class="pill-btn basics-pill px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+                data-sub="tones" aria-pressed="true" onclick="switchBasicsSub('tones')">4 Tones &amp; Pairs</button>
+        <button type="button" class="pill-btn basics-pill px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+                data-sub="pinyin" aria-pressed="false" onclick="switchBasicsSub('pinyin')">Tricky Pinyin Sounds</button>
+        <button type="button" class="pill-btn basics-pill px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+                data-sub="patterns" aria-pressed="false" onclick="switchBasicsSub('patterns')">Sentence Builders</button>
+      </div>
+
+      <!-- Sub 1: 4 Tones -->
+      <div id="basics-tones" class="basics-sub space-y-4">
+        <div class="px-1">
+          <h2 class="text-sm font-bold text-[var(--foreground)] m-0">The 4 Mandarin Tones</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-0">Tap any card to hear how pitch changes the meaning of the same sound.</p>
+        </div>
+        <div id="tonesGrid" class="grid grid-cols-2 gap-3"></div>
+
+        <div class="space-y-2.5 pt-2">
+          <div class="px-1">
+            <h3 class="text-sm font-bold text-[var(--foreground)] m-0">Compare Similar-Sounding Pairs</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-0">Tap left and right to train your ear on tones that change meaning.</p>
+          </div>
+          <div id="tonePairsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Sub 2: Tricky Pinyin Sounds -->
+      <div id="basics-pinyin" class="basics-sub hidden space-y-3">
+        <div class="px-1">
+          <h2 class="text-sm font-bold text-[var(--foreground)] m-0">10 Tricky Pinyin Letters Made Easy</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-0">Pinyin uses English letters, but these 10 sound different. Tap to hear real examples.</p>
+        </div>
+        <div id="pinyinGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Sub 3: Sentence Patterns -->
+      <div id="basics-patterns" class="basics-sub hidden space-y-3">
+        <div class="px-1">
+          <h2 class="text-sm font-bold text-[var(--foreground)] m-0">6 Plug-and-Play Sentence Builders</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-0">Learn these 6 simple patterns and you can build dozens of your own sentences.</p>
+        </div>
+        <div id="patternsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PHRASES (56+ PHRASES & WHATSAPP TEMPLATES) ==================== -->
+    <section id="panel-phrases" class="tab-panel hidden space-y-4">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="categoryPills"></div>
+
+      <div>
+        <input id="phraseSearch" type="text" placeholder="Search English, Pinyin, or topic (e.g. halal, salary, whatsapp, meeting)..."
+          class="w-full px-4 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+      </div>
+
+      <div id="phrasesList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: SPEAK (INTERVIEW + ROLEPLAY DIALOGUES) ==================== -->
+    <section id="panel-speak" class="tab-panel hidden space-y-4">
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="pill-btn speak-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
+                data-sub="interview" aria-pressed="true" onclick="switchSpeakSub('interview')">Job Interview Prep</button>
+        <button type="button" class="pill-btn speak-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
+                data-sub="dialogues" aria-pressed="false" onclick="switchSpeakSub('dialogues')">Roleplay Dialogues (4)</button>
+      </div>
+
+      <!-- Sub 1: Interview -->
+      <div id="speak-interview" class="speak-sub space-y-5">
+        <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+          <div>
+            <span class="text-xs font-semibold soft-success px-2.5 py-1 rounded-full inline-block">30-Second Self-Intro</span>
+            <h2 class="text-base font-bold text-[var(--foreground)] mt-2 mb-0.5">Personalize Your Interview Script</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">Works for any job seeker in Malaysia. Enter your name and career field below.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1 block">
+              <span class="text-[var(--muted-foreground)] font-medium">Your Name</span>
+              <input id="ivName" type="text" value="" placeholder="e.g. Aiman, Nurul, Mei..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <span class="text-[var(--muted-foreground)] font-medium">Career Field</span>
+              <select id="ivField"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="general">General / Any Industry</option>
+                <option value="admin">Admin &amp; HR</option>
+                <option value="sales">Sales &amp; Customer Service</option>
+                <option value="it">IT &amp; Tech</option>
+                <option value="eng">Engineering &amp; Manufacturing</option>
+                <option value="finance">Finance &amp; Accounting</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="playFullIntro(false, this)"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90 transition">
+              🔊 Play Full Intro
+            </button>
+            <button type="button" onclick="playFullIntro(true, this)"
+              class="py-2.5 px-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+              🐢 Slow
+            </button>
+          </div>
+        </div>
+
+        <div id="introLines" class="space-y-2.5"></div>
+
+        <div class="space-y-3 pt-1">
+          <div class="px-1">
+            <h3 class="text-sm font-bold text-[var(--foreground)] m-0">8 Common Malaysian HR Questions</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-0">Tap to hear the question, then open the beginner-friendly answer.</p>
+          </div>
+          <div id="hrList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Sub 2: Roleplay Dialogues -->
+      <div id="speak-dialogues" class="speak-sub hidden space-y-4">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="dialoguePills"></div>
+        <div id="dialogueCard" class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PRACTICE (SMART FLASHCARDS + VOICE QUIZ) ==================== -->
+    <section id="panel-practice" class="tab-panel hidden space-y-4">
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="pill-btn practice-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
+                data-sub="flashcards" aria-pressed="true" onclick="switchPracticeSub('flashcards')">Smart Flashcards</button>
+        <button type="button" class="pill-btn practice-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
+                data-sub="quiz" aria-pressed="false" onclick="switchPracticeSub('quiz')">Voice Listening Quiz</button>
+      </div>
+
+      <!-- Flashcards -->
+      <div id="practice-flashcards" class="practice-sub space-y-4">
+        <div id="flashcardStage" class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4"></div>
+      </div>
+
+      <!-- Voice Quiz -->
+      <div id="practice-quiz" class="practice-sub hidden space-y-4">
+        <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-[var(--primary)]">Randomized from 56 Phrases</span>
+              <h2 class="text-base font-bold text-[var(--foreground)] m-0">Voice Listening Quiz</h2>
+            </div>
+            <span id="quizCounter" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold tabular-nums">1 / 8</span>
+          </div>
+          <div id="quizBody" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast for Copy -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied!
+  </div>
+
+  <script src="audio/map.js"></script>
+  <script>
+    // ==================== REAL MANDARIN MP3 AUDIO ====================
+    const AUDIO_CLIPS = {"妈":"//OExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//OExAAnRCH8AMJG3QxiAteymkfl8bp6ex9e3nbmJZvdPT5zXbnNAKBQKBQKECBAjFYrRro0aNGQAgGBQGBQgYgujRt7DPBHNdGjFYrbnBAghCEEEPOc57c9//9zPf3+Iju7u7gYtEAEREQIBgYt3cDd0RE4hfxEREQ6f/6c9OI7u//13P3f4iIiFu7u7/9d3ru6Im//xEL/67/T6/9dxYhERERCcDcPDw8SGBhhHZSKgZgCABniaI4hI1RYyJEL//OExBYny8IgANPG3QRkLvOxDj/w5const AUDIO_FILES = window.AUDIO_FILES || {};4th • Sharp Drop", pinyin: "mà", hanzi: "骂", meaning: "Scold", hint: "Short & firm ('No!')", path: "M 14 14 Q 60 24 106 46" }
+    ];
+
+    const TONE_PAIRS = [
+      { l: { hanzi: "买", pinyin: "mǎi", tone: "3rd", en: "Buy" }, r: { hanzi: "卖", pinyin: "mài", tone: "4th", en: "Sell" }, tip: "In business & shopping, tone 3 vs 4 flips Buy and Sell." },
+      { l: { hanzi: "问", pinyin: "wèn", tone: "4th", en: "Ask" }, r: { hanzi: "吻", pinyin: "wěn", tone: "3rd", en: "Kiss" }, tip: "Careful when saying 'I want to ask you' (Wǒ xiǎng wèn nǐ)!" },
+      { l: { hanzi: "十", pinyin: "shí", tone: "2nd", en: "Ten (10)" }, r: { hanzi: "四", pinyin: "sì", tone: "4th", en: "Four (4)" }, tip: "Super common in dates, prices, and phone numbers." }
+    ];
+
+    const PINYIN_SOUNDS = [
+      { letter: "q", like: "ch (like 'cheese')", exPinyin: "qī", exHanzi: "七", exEn: "Seven (7)" },
+      { letter: "x", like: "sh (like 'sheep')", exPinyin: "xièxie", exHanzi: "谢谢", exEn: "Thank you" },
+      { letter: "j", like: "j (like 'jeep')", exPinyin: "jiào", exHanzi: "叫", exEn: "To be called" },
+      { letter: "zh", like: "j/dr (tongue curled back)", exPinyin: "zhège", exHanzi: "这个", exEn: "This one" },
+      { letter: "ch", like: "ch (tongue curled back)", exPinyin: "chīfàn", exHanzi: "吃饭", exEn: "Eat a meal" },
+      { letter: "sh", like: "sh (tongue curled back)", exPinyin: "shàngbān", exHanzi: "上班", exEn: "Go to work" },
+      { letter: "z", like: "dz (like 'kids')", exPinyin: "zǎo ān", exHanzi: "早安", exEn: "Good morning" },
+      { letter: "c", like: "ts (like 'cats')", exPinyin: "cài", exHanzi: "菜", exEn: "Dish / Food" },
+      { letter: "r", like: "soft r + j ('measure')", exPinyin: "rén", exHanzi: "人", exEn: "Person" },
+      { letter: "ü", like: "say 'ee' with rounded lips", exPinyin: "nǚshì", exHanzi: "女士", exEn: "Ms. / Madam" }
+    ];
+
+    const PATTERNS = [
+      { formula: "Wǒ xiǎng + [Verb]", en: "I want to ...", exHanzi: "我想学习华语。", exPinyin: "Wǒ xiǎng xuéxí Huáyǔ.", exGuide: "Wo syang syweh-syee Hwa-yoo.", exEn: "I want to learn Mandarin." },
+      { formula: "Kěyǐ + [Action] + ma?", en: "Can I / Is it okay to ...?", exHanzi: "可以再说一次吗？", exPinyin: "Kěyǐ zài shuō yīcì ma?", exGuide: "Kuh-ee dzai shwo ee-tsuh ma?", exEn: "Can you say that one more time?" },
+      { formula: "Qǐng bāng wǒ + [Action]", en: "Please help me ...", exHanzi: "请帮我看看这个。", exPinyin: "Qǐng bāng wǒ kànkan zhège.", exGuide: "Ching bang wo kan-kan juh-guh.", exEn: "Please help me take a look at this." },
+      { formula: "Wǒ bù + [Verb]", en: "I don't ...", exHanzi: "我不吃猪肉。", exPinyin: "Wǒ bù chī zhūròu.", exGuide: "Wo poo chuh joo-row.", exEn: "I don't eat pork." },
+      { formula: "[Place] + zài nǎlǐ?", en: "Where is ...?", exHanzi: "洗手间在哪里？", exPinyin: "Xǐshǒujiān zài nǎlǐ?", exGuide: "See-sho-jyen dzai naa-lee?", exEn: "Where is the washroom?" },
+      { formula: "[Item] + duōshǎo qián?", en: "How much is ...?", exHanzi: "这个多少钱？", exPinyin: "Zhège duōshǎo qián?", exGuide: "Juh-guh dwo-show chyen?", exEn: "How much is this?" }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", label: "All (56)" },
+      { id: "greetings", label: "Greetings" },
+      { id: "numbers", label: "Numbers & Time" },
+      { id: "interview", label: "Interview" },
+      { id: "workplace", label: "Workplace" },
+      { id: "whatsapp", label: "WhatsApp Replies" },
+      { id: "malaysia", label: "Malaysia Life" },
+      { id: "saved", label: "Saved ★" }
+    ];
+
+    const PHRASES = [
+      // GREETINGS & SURVIVAL (10)
+      { id: "g1", cat: "greetings", hanzi: "你好", pinyin: "Nǐ hǎo", guide: "Nee-how", meaning: "Hello", note: "Friendly everyday greeting." },
+      { id: "g2", cat: "greetings", hanzi: "您好", pinyin: "Nín hǎo", guide: "Neen-how", meaning: "Hello (Polite)", note: "Use with HR, interviewers, managers & elders." },
+      { id: "g3", cat: "greetings", hanzi: "早安", pinyin: "Zǎo ān", guide: "Dzow-an", meaning: "Good morning", note: "In Malaysian offices, 'Zǎo!' is also common." },
+      { id: "g4", cat: "greetings", hanzi: "午安", pinyin: "Wǔ ān", guide: "Woo-an", meaning: "Good afternoon", note: "Polite afternoon greeting." },
+      { id: "g5", cat: "greetings", hanzi: "谢谢", pinyin: "Xièxie", guide: "Syeh-syeh", meaning: "Thank you", note: "Add 'nǐ' or 'nín' for extra politeness." },
+      { id: "g6", cat: "greetings", hanzi: "不客气", pinyin: "Bù kèqi", guide: "Poo kuh-chee", meaning: "You're welcome", note: "Standard polite reply to thank you." },
+      { id: "g7", cat: "greetings", hanzi: "不好意思", pinyin: "Bù hǎoyìsi", guide: "Poo how ee-suh", meaning: "Excuse me / Sorry", note: "Most common Malaysian apology (like 'paiseh')." },
+      { id: "g8", cat: "greetings", hanzi: "请说慢一点", pinyin: "Qǐng shuō màn yīdiǎn", guide: "Ching shwo man ee-dyen", meaning: "Please speak a bit slower", note: "#1 beginner lifesaver phrase!" },
+      { id: "g9", cat: "greetings", hanzi: "我听不懂", pinyin: "Wǒ tīng bù dǒng", guide: "Wo ting poo dong", meaning: "I don't understand", note: "Follow up with 'Kěyǐ zài shuō yīcì ma?'." },
+      { id: "g10", cat: "greetings", hanzi: "再见", pinyin: "Zàijiàn", guide: "Dzai-jyen", meaning: "Goodbye / See you", note: "Or 'Míngtiān jiàn' (See you tomorrow)." },
+
+      // NUMBERS, MONEY & TIME (10)
+      { id: "n1", cat: "numbers", hanzi: "一、二、三、四、五", pinyin: "Yī, Èr, Sān, Sì, Wǔ", guide: "Ee, Ar, San, Suh, Woo", meaning: "1, 2, 3, 4, 5", note: "Master 1–10 and you can count to 99." },
+      { id: "n2", cat: "numbers", hanzi: "六、七、八、九、十", pinyin: "Liù, Qī, Bā, Jiǔ, Shí", guide: "Lyo, Chee, Baa, Jyo, Shuh", meaning: "6, 7, 8, 9, 10", note: "11 = Shí-yī, 20 = Èr-shí." },
+      { id: "n3", cat: "numbers", hanzi: "百 / 千 / 万", pinyin: "Bǎi / Qiān / Wàn", guide: "Bai / Chyen / Wan", meaning: "Hundred / Thousand / Ten thousand", note: "Used for salaries, budgets & quantities." },
+      { id: "n4", cat: "numbers", hanzi: "三千令吉", pinyin: "Sānqiān lìngjí", guide: "San-chyen ling-jee", meaning: "RM 3,000", note: "In Malaysia, RM = 'lìngjí' (formal) or 'kuài' (casual)." },
+      { id: "n5", cat: "numbers", hanzi: "今天 / 明天 / 昨天", pinyin: "Jīntiān / Míngtiān / Zuótiān", guide: "Jeen-tyen / Ming-tyen / Dzwo-tyen", meaning: "Today / Tomorrow / Yesterday", note: "Essential for schedules and deadlines." },
+      { id: "n6", cat: "numbers", hanzi: "现在几点？", pinyin: "Xiànzài jǐ diǎn?", guide: "Syen-dzai jee dyen?", meaning: "What time is it now?", note: "'Diǎn' = o'clock (e.g. jiǔ diǎn = 9 o'clock)." },
+      { id: "n7", cat: "numbers", hanzi: "早上 / 下午 / 晚上", pinyin: "Zǎoshang / Xiàwǔ / Wǎnshang", guide: "Dzow-shang / Sya-woo / Wan-shang", meaning: "Morning / Afternoon / Evening", note: "Used to set meeting & interview times." },
+      { id: "n8", cat: "numbers", hanzi: "下个星期", pinyin: "Xià gè xīngqī", guide: "Sya guh sing-chee", meaning: "Next week", note: "Shàng gè xīngqī = Last week." },
+      { id: "n9", cat: "numbers", hanzi: "早班 / 晚班", pinyin: "Zǎobān / Wǎnbān", guide: "Dzow-ban / Wan-ban", meaning: "Morning shift / Night shift", note: "Common in operations, retail & hospitality." },
+      { id: "n10", cat: "numbers", hanzi: "请等一下", pinyin: "Qǐng děng yīxià", guide: "Ching dung ee-sya", meaning: "Please wait a moment", note: "Polite phrase for calls, counters & chats." },
+
+      // INTERVIEW (10)
+      { id: "i1", cat: "interview", hanzi: "我是应届毕业生", pinyin: "Wǒ shì yīngjiè bìyèshēng", guide: "Wo shuh ing-jyeh bee-yeh-shung", meaning: "I am a fresh graduate", note: "Clean opening for fresh grad applications." },
+      { id: "i2", cat: "interview", hanzi: "我有工作经验", pinyin: "Wǒ yǒu gōngzuò jīngyàn", guide: "Wo yo gong-dzwo jing-yen", meaning: "I have work experience", note: "Use if you have prior jobs or internships." },
+      { id: "i3", cat: "interview", hanzi: "我的华语是初级，但是我正在努力学习", pinyin: "Wǒ de Huáyǔ shì chūjí, dànshì wǒ zhèngzài nǔlì xuéxí", guide: "Wo duh Hwa-yoo shuh choo-jee, dan-shuh wo jung-dzai noo-lee syweh-syee", meaning: "My Mandarin is basic, but I am working hard to learn", note: "Malaysian HR loves honesty and initiative!" },
+      { id: "i4", cat: "interview", hanzi: "我学习能力很强", pinyin: "Wǒ xuéxí nénglì hěn qiáng", guide: "Wo syweh-syee nung-lee hun chyang", meaning: "I am a fast learner", note: "Strong interview strength statement." },
+      { id: "i5", cat: "interview", hanzi: "我可以配合加班和轮班", pinyin: "Wǒ kěyǐ pèihé jiābān hé lúnbān", guide: "Wo kuh-ee pay-huh jya-ban huh lwen-ban", meaning: "I am open to overtime and shift work", note: "Jiābān = OT, Lúnbān = Shift work." },
+      { id: "i6", cat: "interview", hanzi: "我随时可以开始上班", pinyin: "Wǒ suíshí kěyǐ kāishǐ shàngbān", guide: "Wo sway-shuh kuh-ee kai-shuh shang-ban", meaning: "I can start working anytime", note: "Great for immediate availability." },
+      { id: "i7", cat: "interview", hanzi: "我很喜欢团队合作", pinyin: "Wǒ hěn xǐhuan tuánduì hézuò", guide: "Wo hun see-hwan twan-dway huh-dzwo", meaning: "I enjoy teamwork", note: "Tuánduì = Team, Hézuò = Collaboration." },
+      { id: "i8", cat: "interview", hanzi: "请问这个职位的工作内容是什么？", pinyin: "Qǐngwèn zhège zhíwèi de gōngzuò nèiróng shì shénme?", guide: "Ching-wen juh-guh juh-way duh gong-dzwo nay-rong shuh shun-muh?", meaning: "May I ask what the job scope is?", note: "Smart question to ask the interviewer!" },
+      { id: "i9", cat: "interview", hanzi: "请问什么时候会有结果？", pinyin: "Qǐngwèn shénme shíhou huì yǒu jiéguǒ?", guide: "Ching-wen shun-muh shuh-ho hway yo jyeh-gwo?", meaning: "May I ask when I will hear the result?", note: "Polite follow-up at the end of an interview." },
+      { id: "i10", cat: "interview", hanzi: "谢谢您给我这个面试机会", pinyin: "Xièxie nín gěi wǒ zhège miànshì jīhuì", guide: "Syeh-syeh neen gay wo juh-guh myen-shuh jee-hway", meaning: "Thank you for this interview opportunity", note: "Leaves a warm, professional impression." },
+
+      // WORKPLACE (10)
+      { id: "w1", cat: "workplace", hanzi: "老板、经理、同事", pinyin: "Lǎobǎn, Jīnglǐ, Tóngshì", guide: "Low-ban, Jing-lee, Tong-shuh", meaning: "Boss, Manager, Colleague", note: "Everyday titles across Malaysian companies." },
+      { id: "w2", cat: "workplace", hanzi: "没问题", pinyin: "Méi wèntí", guide: "May wen-tee", meaning: "No problem", note: "Confident, positive workplace response." },
+      { id: "w3", cat: "workplace", hanzi: "我马上处理", pinyin: "Wǒ mǎshàng chǔlǐ", guide: "Wo maa-shang choo-lee", meaning: "I'll handle it right away", note: "Proactive reply to supervisors & clients." },
+      { id: "w4", cat: "workplace", hanzi: "报告已经发给你了", pinyin: "Bàogào yǐjīng fā gěi nǐ le", guide: "Bow-gow ee-jing faa gay nee luh", meaning: "I have sent you the report", note: "Works for email, WhatsApp, or Teams." },
+      { id: "w5", cat: "workplace", hanzi: "我们开会吧", pinyin: "Wǒmen kāihuì ba", guide: "Wo-mun kai-hway baa", meaning: "Let's have a meeting", note: "Kāihuì = Have a meeting." },
+      { id: "w6", cat: "workplace", hanzi: "这里有一个问题", pinyin: "Zhèlǐ yǒu yīgè wèntí", guide: "Juh-lee yo ee-guh wen-tee", meaning: "There is an issue here", note: "Clear way to flag a problem early." },
+      { id: "w7", cat: "workplace", hanzi: "可以帮我检查一下吗？", pinyin: "Kěyǐ bāng wǒ jiǎnchá yīxià ma?", guide: "Kuh-ee bang wo jyen-chaa ee-sya ma?", meaning: "Could you help me double-check this?", note: "Polite way to ask a senior or teammate." },
+      { id: "w8", cat: "workplace", hanzi: "我已经完成了", pinyin: "Wǒ yǐjīng wánchéng le", guide: "Wo ee-jing wan-chung luh", meaning: "I have finished it", note: "Clear update once your task is done." },
+      { id: "w9", cat: "workplace", hanzi: "安全第一", pinyin: "Ānquán dì yī", guide: "An-chywen dee ee", meaning: "Safety first", note: "Key slogan in operations & site work." },
+      { id: "w10", cat: "workplace", hanzi: "辛苦了", pinyin: "Xīnkǔ le", guide: "Sin-koo luh", meaning: "Good work / Thanks for your hard work", note: "Very warm phrase to say to teammates at the end of the day!" },
+
+      // WHATSAPP / WECHAT WORK REPLIES (8 — copyable!)
+      { id: "wa1", cat: "whatsapp", copyable: true, hanzi: "好的，收到！", pinyin: "Hǎo de, shōudào!", guide: "How-duh, sho-dow!", meaning: "Okay, received / noted!", note: "Most popular reply in Malaysian work groups." },
+      { id: "wa2", cat: "whatsapp", copyable: true, hanzi: "好的，没问题，我马上跟进。", pinyin: "Hǎo de, méi wèntí, wǒ mǎshàng gēnjìn.", guide: "How-duh, may wen-tee, wo maa-shang gun-jeen.", meaning: "Okay, no problem, I'll follow up right away.", note: "Great for replying to managers or clients." },
+      { id: "wa3", cat: "whatsapp", copyable: true, hanzi: "不好意思，我现在在忙，等一下回复您。", pinyin: "Bù hǎoyìsi, wǒ xiànzài zài máng, děng yīxià huífù nín.", guide: "Poo how ee-suh, wo syen-dzai dzai mang, dung ee-sya hway-foo neen.", meaning: "Sorry, I'm busy right now, I'll reply shortly.", note: "Polite way to buy time without ignoring messages." },
+      { id: "wa4", cat: "whatsapp", copyable: true, hanzi: "文件已经发到您的邮箱了，请查收。", pinyin: "Wénjiàn yǐjīng fā dào nín de yóuxiāng le, qǐng cháshōu.", guide: "Wen-jyen ee-jing faa dow neen duh yo-syang luh, ching chaa-sho.", meaning: "The file has been sent to your email, please check.", note: "Professional message after emailing documents." },
+      { id: "wa5", cat: "whatsapp", copyable: true, hanzi: "不好意思，我今天身体不舒服，想请病假。", pinyin: "Bù hǎoyìsi, wǒ jīntiān shēntǐ bù shūfu, xiǎng qǐng bìngjià.", guide: "Poo how ee-suh, wo jeen-tyen shun-tee poo shoo-foo, syang ching bing-jya.", meaning: "Sorry, I'm not feeling well today, I'd like to take MC.", note: "Qǐng bìngjià = Apply for sick leave (MC)." },
+      { id: "wa6", cat: "whatsapp", copyable: true, hanzi: "谢谢您的帮忙！", pinyin: "Xièxie nín de bāngmáng!", guide: "Syeh-syeh neen duh bang-mang!", meaning: "Thank you for your help!", note: "Warm thank-you after a colleague helps you." },
+      { id: "wa7", cat: "whatsapp", copyable: true, hanzi: "明天见！", pinyin: "Míngtiān jiàn!", guide: "Ming-tyen jyen!", meaning: "See you tomorrow!", note: "Friendly sign-off after work." },
+      { id: "wa8", cat: "whatsapp", copyable: true, hanzi: "不好意思，方便用英文或简单华语说吗？", pinyin: "Bù hǎoyìsi, fāngbiàn yòng Yīngwén huò jiǎndān Huáyǔ shuō ma?", guide: "Poo how ee-suh, fang-byen yong Ing-wen hwo jyen-dan Hwa-yoo shwo ma?", meaning: "Sorry, could we use English or simple Mandarin?", note: "Super polite way to switch when a message gets too technical!" },
+
+      // MALAYSIA EVERYDAY LIFE (8)
+      { id: "m1", cat: "malaysia", hanzi: "吃饭了吗？", pinyin: "Chīfàn le ma?", guide: "Chuh-fan luh ma?", meaning: "Have you eaten?", note: "The classic warm Malaysian greeting." },
+      { id: "m2", cat: "malaysia", hanzi: "一起去吃午餐吗？", pinyin: "Yīqǐ qù chī wǔcān ma?", guide: "Ee-chee chyoo chuh woo-tsan ma?", meaning: "Want to grab lunch together?", note: "Great for bonding with new colleagues." },
+      { id: "m3", cat: "malaysia", hanzi: "我不吃猪肉，我吃清真", pinyin: "Wǒ bù chī zhūròu, wǒ chī qīngzhēn", guide: "Wo poo chuh joo-row, wo chuh ching-jun", meaning: "I don't eat pork, I eat halal", note: "Qīngzhēn = Halal. Very helpful during team lunches." },
+      { id: "m4", cat: "malaysia", hanzi: "打包", pinyin: "Dǎbāo", guide: "Daa-bow (Tapau!)", meaning: "Takeaway food", note: "A Mandarin word Malaysians already use daily." },
+      { id: "m5", cat: "malaysia", hanzi: "不要辣 / 少糖", pinyin: "Bù yào là / Shǎo táng", guide: "Poo yow laa / Show tang", meaning: "No spicy / Less sugar", note: "Handy at Malaysian kopitiams & food courts." },
+      { id: "m6", cat: "malaysia", hanzi: "买单", pinyin: "Mǎidān", guide: "Mai-dan", meaning: "Check / Bill please", note: "Used at restaurants across Malaysia." },
+      { id: "m7", cat: "malaysia", hanzi: "塞车", pinyin: "Sāichē", guide: "Sai-chuh", meaning: "Traffic jam", note: "Classic Malaysian morning excuse: 'Lùshang sāichē!'." },
+      { id: "m8", cat: "malaysia", hanzi: "加油！", pinyin: "Jiāyóu!", guide: "Jya-yo!", meaning: "Keep it up / You got this!", note: "Friendly encouragement for teammates & friends." }
+    ];
+
+    const FIELD_MAP = {
+      general: { audioKey: "我正在寻找全职工作，学习能力很强。", hanzi: "我正在寻找全职工作，学习能力很强。", pinyin: "Wǒ zhèngzài xúnzhǎo quánzhí gōngzuò, xuéxí nénglì hěn qiáng.", guide: "Wo jung-dzai sywen-jow chywen-juh gong-dzwo, syweh-syee nung-lee hun chyang.", en: "I am looking for a full-time role and I am a fast learner." },
+      admin: { audioKey: "我对行政和人事工作很有兴趣。", hanzi: "我对行政和人事工作很有兴趣。", pinyin: "Wǒ duì xíngzhèng hé rénshì gōngzuò hěn yǒu xìngqù.", guide: "Wo dway sing-jung huh run-shuh gong-dzwo hun yo sing-chyoo.", en: "I am very interested in Admin and HR roles." },
+      sales: { audioKey: "我对销售和客服工作很有兴趣。", hanzi: "我对销售和客服工作很有兴趣。", pinyin: "Wǒ duì xiāoshòu hé kèfú gōngzuò hěn yǒu xìngqù.", guide: "Wo dway syow-sho huh kuh-foo gong-dzwo hun yo sing-chyoo.", en: "I am very interested in Sales and Customer Service roles." },
+      it: { audioKey: "我对科技和电脑工作很有兴趣。", hanzi: "我对科技和电脑工作很有兴趣。", pinyin: "Wǒ duì kējì hé diànnǎo gōngzuò hěn yǒu xìngqù.", guide: "Wo dway kuh-jee huh dyen-now gong-dzwo hun yo sing-chyoo.", en: "I am very interested in IT and Tech roles." },
+      eng: { audioKey: "我对工程和制造工作很有兴趣。", hanzi: "我对工程和制造工作很有兴趣。", pinyin: "Wǒ duì gōngchéng hé zhìzào gōngzuò hěn yǒu xìngqù.", guide: "Wo dway gong-chung huh juh-dzow gong-dzwo hun yo sing-chyoo.", en: "I am very interested in Engineering and Manufacturing roles." },
+      finance: { audioKey: "我对财务和会计工作很有兴趣。", hanzi: "我对财务和会计工作很有兴趣。", pinyin: "Wǒ duì cáiwù hé kuàijì gōngzuò hěn yǒu xìngqù.", guide: "Wo dway tsai-woo huh kwai-jee gong-dzwo hun yo sing-chyoo.", en: "I am very interested in Finance and Accounting roles." }
+    };
+
+    const HR_QA = [
+      { qHanzi: "你会说华语吗？", qPinyin: "Nǐ huì shuō Huáyǔ ma?", qEn: "Can you speak Mandarin?", aHanzi: "我会一点点，目前正在认真学习。", aPinyin: "Wǒ huì yīdiǎndiǎn, mùqián zhèngzài rènzhēn xuéxí.", aGuide: "Wo hway ee-dyen-dyen, moo-chyen jung-dzai run-jun syweh-syee.", aEn: "I speak a little, and I am actively learning now." },
+      { qHanzi: "请简单介绍一下你自己。", qPinyin: "Qǐng jiǎndān jièshào yīxià nǐ zìjǐ.", qEn: "Please briefly introduce yourself.", aHanzi: "我工作很认真，也很喜欢学习新东西。", aPinyin: "Wǒ gōngzuò hěn rènzhēn, yě hěn xǐhuan xuéxí xīn dōngxi.", aGuide: "Wo gong-dzwo hun run-jun, yeh hun see-hwan syweh-syee sin dong-see.", aEn: "I work diligently and enjoy learning new things." },
+      { qHanzi: "你什么时候可以开始上班？", qPinyin: "Nǐ shénme shíhou kěyǐ kāishǐ shàngbān?", qEn: "When can you start working?", aHanzi: "我随时可以开始上班。", aPinyin: "Wǒ suíshí kěyǐ kāishǐ shàngbān.", aGuide: "Wo sway-shuh kuh-ee kai-shuh shang-ban.", aEn: "I can start anytime (immediately)." },
+      { qHanzi: "你的期望薪水是多少？", qPinyin: "Nǐ de qīwàng xīnshuǐ shì duōshǎo?", qEn: "What is your expected salary?", aHanzi: "我的期望薪水是三千令吉左右。", aPinyin: "Wǒ de qīwàng xīnshuǐ shì sānqiān lìngjí zuǒyòu.", aGuide: "Wo duh chee-wang sin-shway shuh san-chyen ling-jee dzwo-yo.", aEn: "My expected salary is around RM 3,000. (Adjust the number as needed!)" },
+      { qHanzi: "你的优点是什么？", qPinyin: "Nǐ de yōudiǎn shì shénme?", qEn: "What is your biggest strength?", aHanzi: "我很有责任感，而且学习很快。", aPinyin: "Wǒ hěn yǒu zérèngǎn, érqiě xuéxí hěn kuài.", aGuide: "Wo hun yo dzuh-run-gan, ar-chyeh syweh-syee hun kwai.", aEn: "I am very responsible and I learn quickly." },
+      { qHanzi: "你可以接受加班吗？", qPinyin: "Nǐ kěyǐ jiēshòu jiābān ma?", qEn: "Are you okay with overtime?", aHanzi: "没问题，我可以配合公司的安排。", aPinyin: "Méi wèntí, wǒ kěyǐ pèihé gōngsī de ānpái.", aGuide: "May wen-tee, wo kuh-ee pay-huh gong-suh duh an-pai.", aEn: "No problem, I can cooperate with the company's schedule." },
+      { qHanzi: "为什么想加入我们公司？", qPinyin: "Wèishénme xiǎng jiārù wǒmen gōngsī?", qEn: "Why do you want to join our company?", aHanzi: "因为贵公司很有发展机会，我想在这里成长。", aPinyin: "Yīnwèi guì gōngsī hěn yǒu fāzhǎn jīhuì, wǒ xiǎng zài zhèlǐ chéngzhǎng.", aGuide: "In-way gway gong-suh hun yo faa-jan jee-hway, wo syang dzai juh-lee chung-jang.", aEn: "Because your company has great growth opportunities and I want to grow here." },
+      { qHanzi: "你有什么问题想问我们吗？", qPinyin: "Nǐ yǒu shénme wèntí xiǎng wèn wǒmen ma?", qEn: "Do you have any questions for us?", aHanzi: "请问这个职位的工作内容是什么？", aPinyin: "Qǐngwèn zhège zhíwèi de gōngzuò nèiróng shì shénme?", aGuide: "Ching-wen juh-guh juh-way duh gong-dzwo nay-rong shuh shun-muh?", aEn: "May I ask what the day-to-day scope of this role is?" }
+    ];
+
+    const DIALOGUES = [
+      {
+        id: "d1",
+        title: "First Day at Work",
+        desc: "Meeting your manager & teammate on Day 1",
+        lines: [
+          { who: "Manager", hanzi: "早安！欢迎加入我们团队。", pinyin: "Zǎo ān! Huānyíng jiārù wǒmen tuánduì.", en: "Good morning! Welcome to our team." },
+          { who: "You", hanzi: "早安，经理！谢谢您，请多多指教。", pinyin: "Zǎo ān, jīnglǐ! Xièxie nín, qǐng duōduō zhǐjiào.", en: "Good morning, Manager! Thank you, please guide me." },
+          { who: "Manager", hanzi: "有问题随时可以问我。", pinyin: "Yǒu wèntí suíshí kěyǐ wèn wǒ.", en: "Feel free to ask me anytime if you have questions." },
+          { who: "You", hanzi: "好的，没问题！", pinyin: "Hǎo de, méi wèntí!", en: "Okay, no problem!" }
+        ]
+      },
+      {
+        id: "d2",
+        title: "Team Lunch (Halal)",
+        desc: "Politely sharing your halal preference with colleagues",
+        lines: [
+          { who: "Colleague", hanzi: "吃饭了吗？一起去吃午餐吗？", pinyin: "Chīfàn le ma? Yīqǐ qù chī wǔcān ma?", en: "Have you eaten? Want to grab lunch together?" },
+          { who: "You", hanzi: "好啊！不过我不吃猪肉，我吃清真。", pinyin: "Hǎo a! Bùguò wǒ bù chī zhūròu, wǒ chī qīngzhēn.", en: "Sure! Just that I don't eat pork, I eat halal." },
+          { who: "Colleague", hanzi: "没问题，我们去清真餐厅吧！", pinyin: "Méi wèntí, wǒmen qù qīngzhēn cāntīng ba!", en: "No problem, let's go to a halal restaurant!" },
+          { who: "You", hanzi: "太好了，谢谢你！", pinyin: "Tài hǎo le, xièxie nǐ!", en: "Awesome, thank you!" }
+        ]
+      },
+      {
+        id: "d3",
+        title: "Reporting an Issue",
+        desc: "Flagging a work problem calmly to your supervisor",
+        lines: [
+          { who: "You", hanzi: "不好意思，老板，这里有一个问题。", pinyin: "Bù hǎoyìsi, lǎobǎn, zhèlǐ yǒu yīgè wèntí.", en: "Excuse me, Boss, there is an issue here." },
+          { who: "Boss", hanzi: "什么问题？严重吗？", pinyin: "Shénme wèntí? Yánzhòng ma?", en: "What's the issue? Is it serious?" },
+          { who: "You", hanzi: "别担心，我马上处理。", pinyin: "Bié dānxīn, wǒ mǎshàng chǔlǐ.", en: "Don't worry, I'll handle it right away." },
+          { who: "Boss", hanzi: "好的，辛苦了！", pinyin: "Hǎo de, xīnkǔ le!", en: "Okay, good work!" }
+        ]
+      },
+      {
+        id: "d4",
+        title: "Asking a Colleague for Help",
+        desc: "Getting help politely when you're stuck on a task",
+        lines: [
+          { who: "You", hanzi: "不好意思，现在方便吗？", pinyin: "Bù hǎoyìsi, xiànzài fāngbiàn ma?", en: "Excuse me, is now a good time?" },
+          { who: "Colleague", hanzi: "方便，什么事？", pinyin: "Fāngbiàn, shénme shì?", en: "Sure, what's up?" },
+          { who: "You", hanzi: "可以帮我检查一下这个报告吗？", pinyin: "Kěyǐ bāng wǒ jiǎnchá yīxià zhège bàogào ma?", en: "Could you help me check this report?" },
+          { who: "Colleague", hanzi: "没问题，我来看看。", pinyin: "Méi wèntí, wǒ lái kànkan.", en: "No problem, let me take a look." }
+        ]
+      }
+    ];
+
+    const ROADMAP_UNITS = [
+      { id: "u1", title: "1. Tones & Pinyin Sounds", desc: "4 tones, ear-training pairs & 10 tricky letters.", action: () => switchTab("basics"), badge: "Foundation" },
+      { id: "u2", title: "2. Greetings & Numbers", desc: "Polite greetings, numbers 1–99, time & RM.", cat: "greetings", cat2: "numbers", action: () => openPhraseCat("greetings") },
+      { id: "u3", title: "3. Sentence Builders", desc: "6 simple patterns to build your own sentences.", action: () => { switchTab("basics"); switchBasicsSub("patterns"); }, badge: "6 Formulas" },
+      { id: "u4", title: "4. Job Interview Prep", desc: "30-sec self-intro + 8 common HR questions.", cat: "interview", action: () => openSpeakMode("interview") },
+      { id: "u5", title: "5. Workplace & WhatsApp", desc: "Office phrases + copyable WhatsApp work replies.", cat: "workplace", cat2: "whatsapp", action: () => openPhraseCat("whatsapp") },
+      { id: "u6", title: "6. Malaysia Life & Roleplay", desc: "Halal lunch, tapau, traffic & 4 mini-dialogues.", cat: "malaysia", action: () => openSpeakMode("dialogues") }
+    ];
+
+    // ==================== PERSISTED STATE ====================
+    const STORAGE_KEY = "jom_huayu_preview_v1";
+    let state = { learned: [], saved: [] };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = JSON.parse(raw);
+    } catch (e) {}
+    const learned = new Set(state.learned || []);
+    const saved = new Set(state.saved || []);
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ learned: [...learned], saved: [...saved] }));
+      } catch (e) {}
+    }
+
+    let activeCat = "all";
+    let activeDialogueId = "d1";
+    let currentAudio = null;
+    let currentBtn = null;
+    let queueCancelled = false;
+
+    // Flashcard state
+    let fcQueue = [];
+    let fcFlipped = false;
+
+    // Quiz state
+    let quizItems = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizLocked = false;
+
+    // ==================== REAL AUDIO PLAYER ====================
+    function stopAudio() {
+      queueCancelled = true;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if (currentBtn) {
+        currentBtn.classList.remove("speaking");
+        currentBtn = null;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function playClip(key, slow = false, btn = null) {
+      return new Promise((resolve) => {
+        const src = AUDIO_FILES[key];
+        if (src) {
+          const audio = new Audio(src);
+          audio.playbackRate = slow ? 0.68 : 1.0;
+          currentAudio = audio;
+          if (btn) {
+            currentBtn = btn;
+            btn.classList.add("speaking");
+          }
+          const finish = () => {
+            if (btn) btn.classList.remove("speaking");
+            if (currentAudio === audio) currentAudio = null;
+            if (currentBtn === btn) currentBtn = null;
+            resolve();
+          };
+          audio.onended = finish;
+          audio.onerror = finish;
+          audio.play().catch(finish);
+          return;
+        }
+        if ("speechSynthesis" in window) {
+          const u = new SpeechSynthesisUtterance(key);
+          u.lang = "zh-CN";
+          u.rate = slow ? 0.68 : 0.95;
+          u.onend = resolve;
+          u.onerror = resolve;
+          window.speechSynthesis.speak(u);
+        } else resolve();
+      });
+    }
+
+    function speak(key, slow = false, btn = null) {
+      stopAudio();
+      queueCancelled = false;
+      playClip(key, slow, btn);
+    }
+
+    async function speakSequence(keys, slow = false, btn = null) {
+      stopAudio();
+      queueCancelled = false;
+      if (btn) {
+        currentBtn = btn;
+        btn.classList.add("speaking");
+      }
+      for (const k of keys) {
+        if (queueCancelled) break;
+        await playClip(k, slow, null);
+        if (queueCancelled) break;
+        await new Promise(r => setTimeout(r, 240));
+      }
+      if (btn) btn.classList.remove("speaking");
+      if (currentBtn === btn) currentBtn = null;
+    }
+
+    function testVoice() {
+      speak("你好，欢迎学习华语", false, document.getElementById("testVoiceBtn"));
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const t = document.getElementById("toast");
+      t.textContent = `Copied: ${text}`;
+      t.classList.remove("opacity-0");
+      setTimeout(() => t.classList.add("opacity-0"), 1700);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(id) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `panel-${id}`));
+      if (id === "practice" && fcQueue.length === 0) initFlashcards();
+    }
+
+    function switchBasicsSub(sub) {
+      document.querySelectorAll(".basics-pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === sub ? "true" : "false"));
+      document.querySelectorAll(".basics-sub").forEach(p => p.classList.toggle("hidden", p.id !== `basics-${sub}`));
+    }
+
+    function switchSpeakSub(sub) {
+      document.querySelectorAll(".speak-pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === sub ? "true" : "false"));
+      document.querySelectorAll(".speak-sub").forEach(p => p.classList.toggle("hidden", p.id !== `speak-${sub}`));
+    }
+
+    function switchPracticeSub(sub) {
+      document.querySelectorAll(".practice-pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === sub ? "true" : "false"));
+      document.querySelectorAll(".practice-sub").forEach(p => p.classList.toggle("hidden", p.id !== `practice-${sub}`));
+      if (sub === "quiz" && quizItems.length === 0) initQuiz();
+    }
+
+    function openPhraseCat(catId) {
+      activeCat = catId;
+      switchTab("phrases");
+      renderCategoryPills();
+      renderPhrases();
+    }
+
+    function openSpeakMode(sub) {
+      switchTab("speak");
+      switchSpeakSub(sub);
+    }
+
+    function openPracticeMode(sub) {
+      switchTab("practice");
+      switchPracticeSub(sub);
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // ==================== PROGRESS & ROADMAP ====================
+    function updateProgress() {
+      const total = PHRASES.length;
+      const done = learned.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("learnedCountBadge").textContent = done;
+      document.getElementById("totalCountBadge").textContent = total;
+      document.getElementById("overallPct").textContent = `${pct}%`;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      document.getElementById("roadmapGrid").innerHTML = ROADMAP_UNITS.map((u, idx) => {
+        let badgeText = u.badge || "";
+        if (u.cat) {
+          const items = PHRASES.filter(p => p.cat === u.cat || (u.cat2 && p.cat === u.cat2));
+          const done = items.filter(p => learned.has(p.id)).length;
+          badgeText = `${done} / ${items.length} learned`;
+        }
+        return `
+          <button type="button" onclick="ROADMAP_UNITS[${idx}].action()"
+            class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-left space-y-2 cursor-pointer hover:border-[var(--primary)] transition flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold soft-primary px-2 py-0.5 rounded-md">${badgeText}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">→</span>
+              </div>
+              <div class="text-sm font-bold text-[var(--foreground)] pt-0.5">${u.title}</div>
+              <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">${u.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleLearned(id) {
+      if (learned.has(id)) learned.delete(id);
+      else learned.add(id);
+      saveState();
+      updateProgress();
+      renderPhrases();
+    }
+
+    function toggleSaved(id) {
+      if (saved.has(id)) saved.delete(id);
+      else saved.add(id);
+      saveState();
+      renderPhrases();
+    }
+
+    // ==================== RENDER: BASICS ====================
+    function renderBasics() {
+      document.getElementById("tonesGrid").innerHTML = TONES.map(t => `
+        <button type="button" onclick="speak('${t.hanzi}', true, this)"
+          class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-left space-y-2 cursor-pointer hover:border-[var(--primary)] transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--primary)]">${t.label}</span>
+            <span class="text-xs">🔊</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-xl font-bold text-[var(--foreground)]">${t.hanzi}</span>
+            <span class="text-base font-bold text-[var(--primary)]">${t.pinyin}</span>
+          </div>
+          <svg viewBox="0 0 120 56" class="w-full h-11 rounded-xl bg-[var(--content)] p-1">
+            <line x1="12" y1="16" x2="108" y2="16" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+            <line x1="12" y1="44" x2="108" y2="44" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1" />
+            <path d="${t.path}" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="text-xs font-bold text-[var(--foreground)]">= ${t.meaning}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${t.hint}</div>
+          </div>
+        </button>
+      `).join("");
+
+      document.getElementById("tonePairsList").innerHTML = TONE_PAIRS.map(p => `
+        <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="speak('${p.l.hanzi}', true, this)"
+              class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between cursor-pointer hover:border-[var(--primary)]">
+              <div class="text-left">
+                <div class="text-sm font-bold text-[var(--primary)]">${p.l.pinyin} <span class="text-[var(--foreground)]">${p.l.hanzi}</span></div>
+                <div class="text-xs text-[var(--foreground)]">${p.l.en} (${p.l.tone})</div>
+              </div>
+              <span class="text-xs">🔊</span>
+            </button>
+            <button type="button" onclick="speak('${p.r.hanzi}', true, this)"
+              class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between cursor-pointer hover:border-[var(--primary)]">
+              <div class="text-left">
+                <div class="text-sm font-bold text-[var(--primary)]">${p.r.pinyin} <span class="text-[var(--foreground)]">${p.r.hanzi}</span></div>
+                <div class="text-xs text-[var(--foreground)]">${p.r.en} (${p.r.tone})</div>
+              </div>
+              <span class="text-xs">🔊</span>
+            </button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] m-0">${p.tip}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("pinyinGrid").innerHTML = PINYIN_SOUNDS.map(s => `
+        <button type="button" onclick="speak('${s.exHanzi}', true, this)"
+          class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-3 text-left cursor-pointer hover:border-[var(--primary)] transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl soft-primary flex items-center justify-center font-bold text-base shrink-0">${s.letter}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[var(--foreground)]">Sounds like: ${s.like}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">e.g. <strong class="text-[var(--primary)]">${s.exPinyin}</strong> (${s.exHanzi}) = ${s.exEn}</div>
+            </div>
+          </div>
+          <span class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] shrink-0">🔊</span>
+        </button>
+      `).join("");
+
+      document.getElementById("patternsList").innerHTML = PATTERNS.map(pt => `
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-[var(--primary)]">${pt.formula}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${pt.en}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="speak('${pt.exHanzi}', false, this)" class="px-2.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">🔊</button>
+              <button type="button" onclick="speak('${pt.exHanzi}', true, this)" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🐢</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-0.5">
+            <div class="text-sm font-bold text-[var(--foreground)]">${pt.exPinyin} <span class="font-normal text-[var(--muted-foreground)]">${pt.exHanzi}</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">Sounds like: <strong class="text-[var(--foreground)]">${pt.exGuide}</strong></div>
+            <div class="text-xs text-[var(--foreground)]">${pt.exEn}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== RENDER: PHRASES ====================
+    function renderCategoryPills() {
+      document.getElementById("categoryPills").innerHTML = CATEGORIES.map(c => `
+        <button type="button" onclick="selectCat('${c.id}')"
+          class="pill-btn px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold whitespace-nowrap cursor-pointer transition"
+          aria-pressed="${activeCat === c.id ? "true" : "false"}">
+          ${c.label}
+        </button>
+      `).join("");
+    }
+
+    function selectCat(id) {
+      activeCat = id;
+      renderCategoryPills();
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      const q = (document.getElementById("phraseSearch").value || "").trim().toLowerCase();
+      const list = PHRASES.filter(p => {
+        const okCat = activeCat === "all" ? true : activeCat === "saved" ? saved.has(p.id) : p.cat === activeCat;
+        const okQ =
+          !q ||
+          p.meaning.toLowerCase().includes(q) ||
+          p.pinyin.toLowerCase().includes(q) ||
+          p.guide.toLowerCase().includes(q) ||
+          p.note.toLowerCase().includes(q) ||
+          p.hanzi.includes(q);
+        return okCat && okQ;
+      });
+
+      const el = document.getElementById("phrasesList");
+      if (!list.length) {
+        el.innerHTML = `<div class="p-6 text-center rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">${activeCat === "saved" ? "No saved phrases yet. Tap ★ on any phrase to save it for quick review." : `No phrases found for "${q}".`}</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(p => {
+        const done = learned.has(p.id);
+        const isStar = saved.has(p.id);
+        return `
+          <div class="p-4 rounded-2xl bg-[var(--card)] border ${done ? "border-[var(--success)]" : "border-[var(--border)]"} space-y-3 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1 min-w-0">
+                <div class="text-sm font-bold text-[var(--foreground)]">${p.meaning}</div>
+                <div class="flex flex-wrap items-baseline gap-2">
+                  <span class="text-base font-bold text-[var(--primary)]">${p.pinyin}</span>
+                  <span class="text-sm text-[var(--muted-foreground)]">${p.hanzi}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">Sounds like: <strong class="text-[var(--foreground)]">${p.guide}</strong></div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleSaved('${p.id}')" title="Save for review"
+                  class="w-8 h-8 rounded-full border flex items-center justify-center text-xs cursor-pointer transition ${
+                    isStar ? "soft-warning border-[var(--warning)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]"
+                  }">
+                  ${isStar ? "★" : "☆"}
+                </button>
+                <button type="button" onclick="toggleLearned('${p.id}')" title="Mark as learned"
+                  class="w-8 h-8 rounded-full border flex items-center justify-center text-xs font-bold cursor-pointer transition ${
+                    done ? "soft-success border-[var(--success)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]"
+                  }">
+                  ${done ? "✓" : ""}
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+              <span class="text-xs text-[var(--muted-foreground)] flex-1 min-w-[150px]">${p.note}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${p.copyable ? `<button type="button" onclick="copyText('${p.hanzi}')" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">Copy</button>` : ""}
+                <button type="button" onclick="speak('${p.hanzi}', false, this)"
+                  class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90 transition">
+                  🔊 Listen
+                </button>
+                <button type="button" onclick="speak('${p.hanzi}', true, this)"
+                  class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+                  🐢 Slow
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== RENDER: SPEAK (INTERVIEW + DIALOGUES) ====================
+    function buildIntro() {
+      const rawName = (document.getElementById("ivName").value || "").trim();
+      const displayName = rawName || "[Your Name]";
+      const field = FIELD_MAP[document.getElementById("ivField").value] || FIELD_MAP.general;
+      return [
+        {
+          label: "1. Greeting & Name",
+          audioKey: "您好，很高兴认识您，我来自马来西亚。",
+          hanzi: `您好，我叫 ${displayName}，我来自马来西亚。`,
+          pinyin: `Nín hǎo, wǒ jiào ${displayName}, wǒ láizì Mǎláixīyà.`,
+          guide: `Neen-how, wo jyow ${displayName}, wo lai-dzuh Ma-lai-see-ya.`,
+          en: `Hello, my name is ${displayName}, I am from Malaysia.`
+        },
+        { label: "2. Career Focus", ...field },
+        {
+          label: "3. Honest Mandarin Level",
+          audioKey: "我的华语还是初级，但是我正在每天努力学习。",
+          hanzi: "我的华语还是初级，但是我正在每天努力学习。",
+          pinyin: "Wǒ de Huáyǔ hái shì chūjí, dànshì wǒ zhèngzài měitiān nǔlì xuéxí.",
+          guide: "Wo duh Hwa-yoo hai shuh choo-jee, dan-shuh wo jung-dzai may-tyen noo-lee syweh-syee.",
+          en: "My Mandarin is still basic, but I am learning hard every day."
+        },
+        {
+          label: "4. Polite Closing",
+          audioKey: "谢谢您给我这次面试机会！",
+          hanzi: "谢谢您给我这次面试机会！",
+          pinyin: "Xièxie nín gěi wǒ zhè cì miànshì jīhuì!",
+          guide: "Syeh-syeh neen gay wo juh-tsuh myen-shuh jee-hway!",
+          en: "Thank you for giving me this interview opportunity!"
+        }
+      ];
+    }
+
+    function renderInterview() {
+      const lines = buildIntro();
+      document.getElementById("introLines").innerHTML = lines.map((l, i) => `
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-0.5 min-w-0">
+              <span class="text-xs font-semibold text-[var(--primary)]">${l.label}</span>
+              <div class="text-sm font-bold text-[var(--foreground)]">${l.pinyin}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${l.hanzi}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="speak(buildIntro()[${i}].audioKey, false, this)" class="px-2.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">🔊</button>
+              <button type="button" onclick="speak(buildIntro()[${i}].audioKey, true, this)" class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🐢</button>
+            </div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--card-border)] space-y-0.5">
+            <div>Sounds like: <strong class="text-[var(--foreground)]">${l.guide}</strong></div>
+            <div>Meaning: ${l.en}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("hrList").innerHTML = HR_QA.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-0.5">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Question ${idx + 1}</span>
+              <div class="text-sm font-bold text-[var(--foreground)]">${item.qEn}</div>
+              <div class="text-xs font-semibold text-[var(--primary)]">${item.qPinyin} <span class="text-[var(--muted-foreground)] font-normal">(${item.qHanzi})</span></div>
+            </div>
+            <button type="button" onclick="speak('${item.qHanzi}', true, this)"
+              class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold cursor-pointer shrink-0 hover:border-[var(--primary)]">
+              🔊 Hear Q
+            </button>
+          </div>
+
+          <details class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+            <summary class="text-xs font-semibold text-[var(--primary)] cursor-pointer select-none">Show Beginner Reply</summary>
+            <div class="mt-2.5 pt-2.5 border-t border-[var(--card-border)] flex items-start justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="text-xs font-bold text-[var(--foreground)]">${item.aPinyin}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${item.aHanzi}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Sounds like: <strong class="text-[var(--foreground)]">${item.aGuide}</strong></div>
+                <div class="text-xs text-[var(--foreground)] pt-0.5">${item.aEn}</div>
+              </div>
+              <button type="button" onclick="speak('${item.aHanzi}', true, this)"
+                class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer shrink-0">
+                🔊 Reply
+              </button>
+            </div>
+          </details>
+        </div>
+      `).join("");
+    }
+
+    function playFullIntro(slow, btn) {
+      speakSequence(buildIntro().map(x => x.audioKey), slow, btn);
+    }
+
+    function renderDialogues() {
+      document.getElementById("dialoguePills").innerHTML = DIALOGUES.map(d => `
+        <button type="button" onclick="selectDialogue('${d.id}')"
+          class="pill-btn px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold whitespace-nowrap cursor-pointer"
+          aria-pressed="${activeDialogueId === d.id ? "true" : "false"}">
+          ${d.title}
+        </button>
+      `).join("");
+
+      const d = DIALOGUES.find(x => x.id === activeDialogueId) || DIALOGUES[0];
+      document.getElementById("dialogueCard").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+          <div>
+            <h3 class="text-sm font-bold text-[var(--foreground)] m-0">${d.title}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-0">${d.desc}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="playDialogue('${d.id}', false, this)"
+              class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+              🔊 Play All
+            </button>
+            <button type="button" onclick="playDialogue('${d.id}', true, this)"
+              class="px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+              🐢 Slow
+            </button>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          ${d.lines.map(line => {
+            const isYou = line.who === "You";
+            return `
+              <div class="p-3.5 rounded-2xl border ${isYou ? "bg-[var(--content)] border-[var(--primary)]" : "bg-[var(--content)] border-[var(--card-border)]"} flex items-start justify-between gap-2">
+                <div class="space-y-0.5 min-w-0">
+                  <span class="text-xs font-bold ${isYou ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}">${line.who}</span>
+                  <div class="text-sm font-bold text-[var(--foreground)]">${line.pinyin}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${line.hanzi}</div>
+                  <div class="text-xs text-[var(--foreground)] pt-0.5">${line.en}</div>
+                </div>
+                <button type="button" onclick="speak('${line.hanzi}', true, this)"
+                  class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer shrink-0">
+                  🔊
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function selectDialogue(id) {
+      activeDialogueId = id;
+      renderDialogues();
+    }
+
+    function playDialogue(id, slow, btn) {
+      const d = DIALOGUES.find(x => x.id === id);
+      if (!d) return;
+      speakSequence(d.lines.map(l => l.hanzi), slow, btn);
+    }
+
+    // ==================== RENDER: PRACTICE (FLASHCARDS + QUIZ) ====================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initFlashcards() {
+      const unlearned = PHRASES.filter(p => !learned.has(p.id));
+      const pool = unlearned.length >= 6 ? unlearned : PHRASES;
+      fcQueue = shuffle(pool).slice(0, 10);
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const el = document.getElementById("flashcardStage");
+      if (!fcQueue.length) {
+        el.innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <div class="text-xl font-bold text-[var(--success)]">Session Complete! 🎉</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">You reviewed all cards in this 5-minute deck.</p>
+            <button type="button" onclick="initFlashcards()" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+              Start New 10-Card Deck
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const card = fcQueue[0];
+      el.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Cards left in deck: <strong class="text-[var(--foreground)] tabular-nums">${fcQueue.length}</strong></span>
+          <button type="button" onclick="initFlashcards()" class="text-[var(--primary)] font-semibold cursor-pointer bg-transparent border-0">Shuffle New</button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] text-center space-y-3">
+          <div class="text-2xl font-bold text-[var(--primary)]">${card.pinyin}</div>
+          <div class="text-lg text-[var(--foreground)]">${card.hanzi}</div>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" onclick="speak('${card.hanzi}', false, this)" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">🔊 Listen</button>
+            <button type="button" onclick="speak('${card.hanzi}', true, this)" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🐢 Slow</button>
+          </div>
+
+          ${fcFlipped ? `
+            <div class="pt-4 mt-4 border-t border-[var(--border)] space-y-1">
+              <div class="text-base font-bold text-[var(--foreground)]">${card.meaning}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Sounds like: <strong class="text-[var(--foreground)]">${card.guide}</strong></div>
+              <div class="text-xs text-[var(--muted-foreground)]">${card.note}</div>
+            </div>
+          ` : `
+            <div class="pt-3">
+              <button type="button" onclick="fcFlipped = true; renderFlashcard();"
+                class="px-5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+                Show Meaning
+              </button>
+            </div>
+          `}
+        </div>
+
+        ${fcFlipped ? `
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="rateCard(false)"
+              class="py-3 px-4 rounded-xl soft-warning border border-[var(--warning)] text-xs font-bold cursor-pointer">
+              Review Again
+            </button>
+            <button type="button" onclick="rateCard(true)"
+              class="py-3 px-4 rounded-xl soft-success border border-[var(--success)] text-xs font-bold cursor-pointer">
+              Got It ✓
+            </button>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function rateCard(gotIt) {
+      const card = fcQueue.shift();
+      if (!card) return;
+      if (gotIt) {
+        learned.add(card.id);
+        saveState();
+        updateProgress();
+      } else {
+        fcQueue.push(card); // Spaced re-queue!
+      }
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function initQuiz() {
+      const chosen = shuffle(PHRASES).slice(0, 8);
+      quizItems = chosen.map(item => {
+        const distractors = shuffle(PHRASES.filter(p => p.id !== item.id)).slice(0, 3).map(d => d.meaning);
+        const options = shuffle([item.meaning, ...distractors]);
+        return { item, options, answer: options.indexOf(item.meaning) };
+      });
+      quizIdx = 0;
+      quizScore = 0;
+      quizLocked = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const body = document.getElementById("quizBody");
+      if (quizIdx >= quizItems.length) {
+        document.getElementById("quizCounter").textContent = "Done";
+        body.innerHTML = `
+          <div class="text-center py-4 space-y-3">
+            <div class="text-2xl font-bold text-[var(--primary)]">${quizScore} / ${quizItems.length}</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">${quizScore >= 6 ? "Awesome ear! Keep building your streak." : "Good practice! Every round makes your ear sharper."}</div>
+            <button type="button" onclick="initQuiz()" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+              New Randomized Quiz
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizItems[quizIdx];
+      document.getElementById("quizCounter").textContent = `${quizIdx + 1} / ${quizItems.length}`;
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] text-center space-y-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Listen and pick the right meaning</div>
+          <div class="text-xl font-bold text-[var(--foreground)]">${q.item.pinyin}</div>
+          <div class="text-sm text-[var(--muted-foreground)]">${q.item.hanzi}</div>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" onclick="speak('${q.item.hanzi}', false, this)" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">🔊 Listen</button>
+            <button type="button" onclick="speak('${q.item.hanzi}', true, this)" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🐢 Slow</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          ${q.options.map((opt, idx) => `
+            <button type="button" onclick="answerQuiz(${idx})"
+              class="q-opt text-left px-4 py-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)] transition">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div id="quizNext" class="hidden flex items-center justify-between gap-2 pt-1">
+          <span id="quizFeedbackText" class="text-xs font-bold"></span>
+          <button type="button" onclick="nextQuiz()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Next →</button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (quizLocked) return;
+      quizLocked = true;
+      const q = quizItems[quizIdx];
+      const ok = idx === q.answer;
+      if (ok) {
+        quizScore += 1;
+        learned.add(q.item.id);
+        saveState();
+        updateProgress();
+      } else {
+        saved.add(q.item.id);
+        saveState();
+      }
+
+      document.querySelectorAll(".q-opt").forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) btn.classList.add("soft-success", "border-[var(--success)]");
+        else if (i === idx) btn.classList.add("soft-error", "border-[var(--error)]");
+      });
+
+      const fb = document.getElementById("quizFeedbackText");
+      fb.textContent = ok ? "✓ Correct! Marked as learned" : "✗ Saved to ★ Saved for review";
+      fb.style.color = ok ? "var(--success)" : "var(--warning)";
+      document.getElementById("quizNext").classList.remove("hidden");
+    }
+
+    function nextQuiz() {
+      quizIdx += 1;
+      quizLocked = false;
+      renderQuiz();
+    }
+
+    // ==================== EVENTS & INIT ====================
+    document.getElementById("phraseSearch").addEventListener("input", renderPhrases);
+    document.getElementById("ivName").addEventListener("input", renderInterview);
+    document.getElementById("ivField").addEventListener("change", renderInterview);
+
+    renderBasics();
+    renderCategoryPills();
+    renderPhrases();
+    renderInterview();
+    renderDialogues();
+    initFlashcards();
+    updateProgress();
+
+    // Register Service Worker for offline PWA support
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
