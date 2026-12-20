@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-2xl mx-auto px-4 py-5 space-y-5">
@@ -39,7 +39,7 @@
           <span class="hidden sm:inline">Test Voice</span>
         </button>
         <div class="px-3 py-2 rounded-xl soft-primary text-xs font-bold tabular-nums">
-          <span id="learnedCountBadge">0</span> / <span id="totalCountBadge">56</span>
+          <span id="learnedCountBadge">0</span> / <span id="totalCountBadge">66</span>
         </div>
       </div>
     </header>
@@ -185,7 +185,7 @@
         <button type="button" class="pill-btn speak-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
                 data-sub="interview" aria-pressed="true" onclick="switchSpeakSub('interview')">Job Interview Prep</button>
         <button type="button" class="pill-btn speak-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
-                data-sub="dialogues" aria-pressed="false" onclick="switchSpeakSub('dialogues')">Roleplay Dialogues (4)</button>
+                data-sub="dialogues" aria-pressed="false" onclick="switchSpeakSub('dialogues')">Roleplay Dialogues (6)</button>
       </div>
 
       <!-- Sub 1: Interview -->
@@ -264,7 +264,7 @@
         <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-semibold text-[var(--primary)]">Randomized from 56 Phrases</span>
+              <span class="text-xs font-semibold text-[var(--primary)]">Randomized from 66 Phrases</span>
               <h2 class="text-base font-bold text-[var(--foreground)] m-0">Voice Listening Quiz</h2>
             </div>
             <div class="flex items-center gap-2">
@@ -315,7 +315,7 @@
     Copied!
   </div>
 
-  <script src="audio/map.js?v=9"></script>
+  <script src="audio/map.js?v=10"></script>
   <script>
     // ==================== REAL MANDARIN MP3 AUDIO ====================
     const AUDIO_FILES = window.AUDIO_FILES || {};
@@ -357,7 +357,8 @@
     ];
 
     const CATEGORIES = [
-      { id: "all", label: "All (56)" },
+      { id: "all", label: "All (66)" },
+      { id: "client", label: "Client Calls" },
       { id: "greetings", label: "Greetings" },
       { id: "numbers", label: "Numbers & Time" },
       { id: "interview", label: "Interview" },
@@ -434,7 +435,19 @@
       { id: "m5", cat: "malaysia", hanzi: "不要辣 / 少糖", pinyin: "Bù yào là / Shǎo táng", guide: "Poo yow laa / Show tang", meaning: "No spicy / Less sugar", note: "Handy at Malaysian kopitiams & food courts." },
       { id: "m6", cat: "malaysia", hanzi: "买单", pinyin: "Mǎidān", guide: "Mai-dan", meaning: "Check / Bill please", note: "Used at restaurants across Malaysia." },
       { id: "m7", cat: "malaysia", hanzi: "塞车", pinyin: "Sāichē", guide: "Sai-chuh", meaning: "Traffic jam", note: "Classic Malaysian morning excuse: 'Lùshang sāichē!'." },
-      { id: "m8", cat: "malaysia", hanzi: "加油！", pinyin: "Jiāyóu!", guide: "Jya-yo!", meaning: "Keep it up / You got this!", note: "Friendly encouragement for teammates & friends." }
+      { id: "m8", cat: "malaysia", hanzi: "加油！", pinyin: "Jiāyóu!", guide: "Jya-yo!", meaning: "Keep it up / You got this!", note: "Friendly encouragement for teammates & friends." },
+
+      // CLIENT COMMUNICATION (10 — tailored for manufacturing & engineering clients!)
+      { id: "c1", cat: "client", copyable: true, hanzi: "您好，请问有什么可以帮您？", pinyin: "Nín hǎo, qǐngwèn yǒu shénme kěyǐ bāng nín?", guide: "Neen-how, ching-wen yo shun-muh kuh-ee bang neen?", meaning: "Hello, how may I help you?", note: "Polite, professional opening for any client call or meeting." },
+      { id: "c2", cat: "client", copyable: true, hanzi: "感谢您的耐心等待。", pinyin: "Gǎnxiè nín de nàixīn děngdài.", guide: "Gan-syeh neen duh nai-sin dung-dai.", meaning: "Thank you for your patience.", note: "Great when replying after checking production or engineering details." },
+      { id: "c3", cat: "client", copyable: true, hanzi: "我确认一下，然后再回复您。", pinyin: "Wǒ quèrèn yīxià, ránhòu zài huífù nín.", guide: "Wo chyweh-run ee-sya, ran-ho dzai hway-foo neen.", meaning: "Let me double-check and get back to you.", note: "#1 lifesaver when a client asks a technical detail you need to verify!" },
+      { id: "c4", cat: "client", copyable: true, hanzi: "我们会按时交货。", pinyin: "Wǒmen huì ànshí jiāohuò.", guide: "Wo-mun hway an-shuh jyow-hwo.", meaning: "We will deliver on time.", note: "Ànshí = On time, Jiāohuò = Deliver goods (essential in manufacturing!)." },
+      { id: "c5", cat: "client", copyable: true, hanzi: "品质没有问题，请放心。", pinyin: "Pǐnzhì méiyǒu wèntí, qǐng fàngxīn.", guide: "Peen-juh may-yo wen-tee, ching fang-sin.", meaning: "The quality is fine, please rest assured.", note: "Pǐnzhì = Quality, Fàngxīn = Rest assured — clients love hearing this!" },
+      { id: "c6", cat: "client", copyable: true, hanzi: "生产进度很顺利。", pinyin: "Shēngchǎn jìndù hěn shùnlì.", guide: "Shung-chan jeen-doo hun shwen-lee.", meaning: "Production progress is going smoothly.", note: "Shēngchǎn = Production, Jìndù = Progress." },
+      { id: "c7", cat: "client", copyable: true, hanzi: "不好意思，让您久等了。", pinyin: "Bù hǎoyìsi, ràng nín jiǔděng le.", guide: "Poo how ee-suh, rang neen jyo-dung luh.", meaning: "Sorry to have kept you waiting.", note: "Polite phrase when joining a call late or sending a delayed update." },
+      { id: "c8", cat: "client", copyable: true, hanzi: "可以把要求发到我的邮箱吗？", pinyin: "Kěyǐ bǎ yāoqiú fā dào wǒ de yóuxiāng ma?", guide: "Kuh-ee baa yow-chyo faa dow wo duh yo-syang ma?", meaning: "Could you email me the requirements?", note: "Smart way to get technical specs in writing so nothing is missed!" },
+      { id: "c9", cat: "client", copyable: true, hanzi: "我们马上安排工程师处理。", pinyin: "Wǒmen mǎshàng ānpái gōngchéngshī chǔlǐ.", guide: "Wo-mun maa-shang an-pai gong-chung-shuh choo-lee.", meaning: "We will arrange an engineer to handle it right away.", note: "Reassuring response for urgent client or production issues." },
+      { id: "c10", cat: "client", copyable: true, hanzi: "感谢您的合作，祝您工作顺利！", pinyin: "Gǎnxiè nín de hézuò, zhù nín gōngzuò shùnlì!", guide: "Gan-syeh neen duh huh-dzwo, joo neen gong-dzwo shwen-lee!", meaning: "Thank you for your cooperation, wishing you smooth work!", note: "Warm, polished closing for client calls, emails & WhatsApp." }
     ];
 
     const FIELD_MAP = {
@@ -501,6 +514,28 @@
           { who: "You", hanzi: "可以帮我检查一下这个报告吗？", pinyin: "Kěyǐ bāng wǒ jiǎnchá yīxià zhège bàogào ma?", en: "Could you help me check this report?" },
           { who: "Colleague", hanzi: "没问题，我来看看。", pinyin: "Méi wèntí, wǒ lái kànkan.", en: "No problem, let me take a look." }
         ]
+      },
+      {
+        id: "d5",
+        title: "Client Order Update",
+        desc: "Updating a Mandarin-speaking client on production & delivery",
+        lines: [
+          { who: "Client", hanzi: "您好，请问这批货的生产进度怎么样了？", pinyin: "Nín hǎo, qǐngwèn zhè pī huò de shēngchǎn jìndù zěnmeyàng le?", en: "Hello, how is the production progress for this batch?" },
+          { who: "You", hanzi: "您好！生产进度很顺利，品质没有问题，请放心。", pinyin: "Nín hǎo! Shēngchǎn jìndù hěn shùnlì, pǐnzhì méiyǒu wèntí, qǐng fàngxīn.", en: "Hello! Production is going smoothly and quality is fine, please rest assured." },
+          { who: "Client", hanzi: "太好了，请问可以按时交货吗？", pinyin: "Tài hǎo le, qǐngwèn kěyǐ ànshí jiāohuò ma?", en: "Great, can you deliver on time?" },
+          { who: "You", hanzi: "没问题，我们会按时交货。感谢您的合作！", pinyin: "Méi wèntí, wǒmen huì ànshí jiāohuò. Gǎnxiè nín de hézuò!", en: "No problem, we will deliver on time. Thank you for your cooperation!" }
+        ]
+      },
+      {
+        id: "d6",
+        title: "Client Spec Change",
+        desc: "Handling a client's technical change request calmly",
+        lines: [
+          { who: "Client", hanzi: "不好意思，我们想改一下产品的尺寸要求。", pinyin: "Bù hǎoyìsi, wǒmen xiǎng gǎi yīxià chǎnpǐn de chǐcùn yāoqiú.", en: "Sorry, we'd like to adjust the product dimension requirements." },
+          { who: "You", hanzi: "好的，可以把要求发到我的邮箱吗？", pinyin: "Hǎo de, kěyǐ bǎ yāoqiú fā dào wǒ de yóuxiāng ma?", en: "Okay, could you send the requirements to my email?" },
+          { who: "Client", hanzi: "可以，我等一下发给你。", pinyin: "Kěyǐ, wǒ děng yīxià fā gěi nǐ.", en: "Sure, I'll send it to you shortly." },
+          { who: "You", hanzi: "谢谢您！我确认一下，然后再回复您。", pinyin: "Xièxie nín! Wǒ quèrèn yīxià, ránhòu zài huífù nín.", en: "Thank you! I will double-check and get back to you." }
+        ]
       }
     ];
 
@@ -508,9 +543,9 @@
       { id: "u1", title: "1. Tones & Pinyin Sounds", desc: "4 tones, ear-training pairs & 10 tricky letters.", action: () => switchTab("basics"), badge: "Foundation" },
       { id: "u2", title: "2. Greetings & Numbers", desc: "Polite greetings, numbers 1–99, time & RM.", cat: "greetings", cat2: "numbers", action: () => openPhraseCat("greetings") },
       { id: "u3", title: "3. Sentence Builders", desc: "6 simple patterns to build your own sentences.", action: () => { switchTab("basics"); switchBasicsSub("patterns"); }, badge: "6 Formulas" },
-      { id: "u4", title: "4. Job Interview Prep", desc: "30-sec self-intro + 8 common HR questions.", cat: "interview", action: () => openSpeakMode("interview") },
-      { id: "u5", title: "5. Workplace & WhatsApp", desc: "Office phrases + copyable WhatsApp work replies.", cat: "workplace", cat2: "whatsapp", action: () => openPhraseCat("whatsapp") },
-      { id: "u6", title: "6. Malaysia Life & Roleplay", desc: "Halal lunch, tapau, traffic & 4 mini-dialogues.", cat: "malaysia", action: () => openSpeakMode("dialogues") }
+      { id: "u4", title: "4. Job Interview Prep", desc: "UMPSA Manufacturing Eng intro + 8 HR Q&As.", cat: "interview", action: () => openSpeakMode("interview") },
+      { id: "u5", title: "5. Client Calls & Workplace", desc: "Speak with clients, quality, delivery & WhatsApp.", cat: "client", cat2: "workplace", action: () => openPhraseCat("client") },
+      { id: "u6", title: "6. Malaysia Life & Roleplay", desc: "Halal lunch, tapau & 6 real roleplay dialogues.", cat: "malaysia", cat2: "whatsapp", action: () => openSpeakMode("dialogues") }
     ];
 
     // ==================== PERSISTED STATE & MOTIVATION ====================
@@ -626,6 +661,26 @@
           { hanzi: "三千令吉", pinyin: "Sānqiān lìngjí", en: "RM 3,000" },
           { hanzi: "下个星期", pinyin: "Xià gè xīngqī", en: "Next week" },
           { hanzi: "这里有一个问题", pinyin: "Zhèlǐ yǒu yīgè wèntí", en: "There is an issue here" }
+        ]
+      },
+      {
+        situation: "A client calls asking a technical production detail you need to check first. What is the smartest reply?",
+        answer: "我确认一下，然后再回复您。",
+        options: [
+          { hanzi: "我确认一下，然后再回复您。", pinyin: "Wǒ quèrèn yīxià, ránhòu zài huífù nín.", en: "Let me double-check and get back to you." },
+          { hanzi: "打包", pinyin: "Dǎbāo", en: "Takeaway food" },
+          { hanzi: "早班 / 晚班", pinyin: "Zǎobān / Wǎnbān", en: "Morning / Night shift" },
+          { hanzi: "买单", pinyin: "Mǎidān", en: "Bill please" }
+        ]
+      },
+      {
+        situation: "A client is worried about product quality on their order. How do you reassure them politely?",
+        answer: "品质没有问题，请放心。",
+        options: [
+          { hanzi: "品质没有问题，请放心。", pinyin: "Pǐnzhì méiyǒu wèntí, qǐng fàngxīn.", en: "The quality is fine, please rest assured." },
+          { hanzi: "塞车", pinyin: "Sāichē", en: "Traffic jam" },
+          { hanzi: "吃饭了吗？", pinyin: "Chīfàn le ma?", en: "Have you eaten?" },
+          { hanzi: "再见", pinyin: "Zàijiàn", en: "Goodbye" }
         ]
       }
     ];
