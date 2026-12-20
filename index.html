@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-2xl mx-auto px-4 py-5 space-y-5">
@@ -29,7 +29,6 @@
             <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)] m-0 leading-tight">Dijaa's Mandarin</h1>
             <span class="text-xs font-semibold px-2 py-0.5 rounded-full soft-primary">For Dijaa</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] m-0">Your step-by-step Mandarin guide for work in Malaysia</p>
         </div>
       </div>
 
@@ -194,8 +193,8 @@
         <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
           <div>
             <span class="text-xs font-semibold soft-primary px-2.5 py-1 rounded-full inline-block">Dijaa's 30-Second Intro</span>
-            <h2 class="text-base font-bold text-[var(--foreground)] mt-2 mb-0.5">Your Job Interview Script</h2>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">Ready for your next interview, Dijaa! Pick your career field and tap play to practice line by line.</p>
+            <h2 class="text-base font-bold text-[var(--foreground)] mt-2 mb-0.5">Manufacturing Engineering Interview Script</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">Tailored for pure Manufacturing Engineering roles. Tap play to practice line by line.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -204,18 +203,12 @@
               <input id="ivName" type="text" value="Dijaa" placeholder="Dijaa"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
             </label>
-            <label class="space-y-1 block">
-              <span class="text-[var(--muted-foreground)] font-medium">Career Field</span>
-              <select id="ivField"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
-                <option value="general">General / Any Industry</option>
-                <option value="admin">Admin &amp; HR</option>
-                <option value="sales">Sales &amp; Customer Service</option>
-                <option value="it">IT &amp; Tech</option>
-                <option value="eng">Engineering &amp; Manufacturing</option>
-                <option value="finance">Finance &amp; Accounting</option>
-              </select>
-            </label>
+            <div class="space-y-1">
+              <span class="text-[var(--muted-foreground)] font-medium block">Career Field</span>
+              <div class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-semibold">
+                Manufacturing Engineering (制造工程)
+              </div>
+            </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
@@ -322,7 +315,7 @@
     Copied!
   </div>
 
-  <script src="audio/map.js?v=7"></script>
+  <script src="audio/map.js?v=8"></script>
   <script>
     // ==================== REAL MANDARIN MP3 AUDIO ====================
     const AUDIO_FILES = window.AUDIO_FILES || {};
@@ -1137,7 +1130,6 @@
     function buildIntro() {
       const rawName = (document.getElementById("ivName").value || "").trim();
       const displayName = rawName || "Dijaa";
-      const field = FIELD_MAP[document.getElementById("ivField").value] || FIELD_MAP.general;
       return [
         {
           label: "1. Greeting & Name",
@@ -1147,7 +1139,14 @@
           guide: `Neen-how, wo jyow ${displayName}, wo lai-dzuh Ma-lai-see-ya.`,
           en: `Hello, my name is ${displayName}, I am from Malaysia.`
         },
-        { label: "2. Career Focus", ...field },
+        {
+          label: "2. Manufacturing Engineering",
+          audioKey: "我是制造工程的毕业生，对生产和工程工作很有兴趣。",
+          hanzi: "我是制造工程的毕业生，对生产和工程工作很有兴趣。",
+          pinyin: "Wǒ shì zhìzào gōngchéng de bìyèshēng, duì shēngchǎn hé gōngchéng gōngzuò hěn yǒu xìngqù.",
+          guide: "Wo shuh juh-dzow gong-chung duh bee-yeh-shung, dway shung-chan huh gong-chung gong-dzwo hun yo sing-chyoo.",
+          en: "I am a Manufacturing Engineering graduate, and I am very interested in production and engineering work."
+        },
         {
           label: "3. Honest Mandarin Level",
           audioKey: "我的华语还是初级，但是我正在每天努力学习。",
@@ -1619,7 +1618,6 @@
     // ==================== EVENTS & INIT ====================
     document.getElementById("phraseSearch").addEventListener("input", renderPhrases);
     document.getElementById("ivName").addEventListener("input", renderInterview);
-    document.getElementById("ivField").addEventListener("change", renderInterview);
 
     renderMotivation();
     renderBasics();
