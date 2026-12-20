@@ -273,7 +273,14 @@
   <script src="audio/map.js"></script>
   <script>
     // ==================== REAL MANDARIN MP3 AUDIO ====================
-    const AUDIO_CLIPS = {"妈":"//OExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//OExAAnRCH8AMJG3QxiAteymkfl8bp6ex9e3nbmJZvdPT5zXbnNAKBQKBQKECBAjFYrRro0aNGQAgGBQGBQgYgujRt7DPBHNdGjFYrbnBAghCEEEPOc57c9//9zPf3+Iju7u7gYtEAEREQIBgYt3cDd0RE4hfxEREQ6f/6c9OI7u//13P3f4iIiFu7u7/9d3ru6Im//xEL/67/T6/9dxYhERERCcDcPDw8SGBhhHZSKgZgCABniaI4hI1RYyJEL//OExBYny8IgANPG3QRkLvOxDj/w5const AUDIO_FILES = window.AUDIO_FILES || {};4th • Sharp Drop", pinyin: "mà", hanzi: "骂", meaning: "Scold", hint: "Short & firm ('No!')", path: "M 14 14 Q 60 24 106 46" }
+    const AUDIO_FILES = window.AUDIO_FILES || {};
+
+    // ==================== CURRICULUM DATA ====================
+    const TONES = [
+      { num: 1, label: "1st • Flat High", pinyin: "mā", hanzi: "妈", meaning: "Mom", hint: "Steady high voice (aaa...)", path: "M 14 16 L 106 16" },
+      { num: 2, label: "2nd • Rising", pinyin: "má", hanzi: "麻", meaning: "Numb / Hemp", hint: "Like asking 'Huh?'", path: "M 14 40 Q 60 32 106 14" },
+      { num: 3, label: "3rd • Dip & Rise", pinyin: "mǎ", hanzi: "马", meaning: "Horse", hint: "Low dip then up ('hmm...')", path: "M 14 32 Q 52 50 106 22" },
+      { num: 4, label: "4th • Sharp Drop", pinyin: "mà", hanzi: "骂", meaning: "Scold", hint: "Short & firm ('No!')", path: "M 14 14 Q 60 24 106 46" }
     ];
 
     const TONE_PAIRS = [

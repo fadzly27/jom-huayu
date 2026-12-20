@@ -1,4 +1,4 @@
-const CACHE_NAME = "jom-huayu-v1";
+const CACHE_NAME = "jom-huayu-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
