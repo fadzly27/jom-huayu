@@ -4,8 +4,8 @@
   "description": "Personal beginner-friendly Mandarin learning app made for Dijaa. Learn tones, Pinyin, workplace phrases, interview scripts, and real dialogues with audio.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#faf7f8",
-  "theme_color": "#d9486b",
+  "background_color": "#f6f8f3",
+  "theme_color": "#4f7742",
   "orientation": "portrait-primary",
   "icons": [
     {
