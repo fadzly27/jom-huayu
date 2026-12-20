@@ -1,18 +1,18 @@
 :root {
-  --background: #f5f5f7;
-  --content: #f2f2f7;
+  --background: #faf7f8;
+  --content: #f5eff1;
   --card: #ffffff;
-  --border: #e5e5ea;
-  --card-border: #ebebf0;
-  --foreground: #1d1d1f;
-  --muted-foreground: #6e6e73;
-  --placeholder: #8e8e93;
-  --primary: #0071e3;
+  --border: #ecdde2;
+  --card-border: #f1e6ea;
+  --foreground: #1f1b1d;
+  --muted-foreground: #6e6368;
+  --placeholder: #9c8f95;
+  --primary: #d9486b;
   --primary-foreground: #ffffff;
-  --secondary: #e8e8ed;
-  --secondary-foreground: #1d1d1f;
-  --success: #1b873f;
-  --warning: #b86e00;
+  --secondary: #f2e4e8;
+  --secondary-foreground: #1f1b1d;
+  --success: #1f8a4c;
+  --warning: #c27600;
   --error: #d93025;
 }
 
@@ -34,7 +34,7 @@ html, body {
 
 body {
   padding-top: env(safe-area-inset-top);
-  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 
 button, input, select {
@@ -45,7 +45,7 @@ button, input, select {
   background-color: var(--primary);
   color: var(--primary-foreground);
   border-color: var(--primary);
-  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.22);
+  box-shadow: 0 3px 10px rgba(217, 72, 107, 0.24);
 }
 
 .pill-btn[aria-pressed="true"] {
@@ -55,17 +55,17 @@ button, input, select {
 }
 
 .soft-primary {
-  background-color: rgba(0, 113, 227, 0.11);
+  background-color: rgba(217, 72, 107, 0.11);
   color: var(--primary);
 }
 
 .soft-success {
-  background-color: rgba(27, 135, 63, 0.12);
+  background-color: rgba(31, 138, 76, 0.12);
   color: var(--success);
 }
 
 .soft-warning {
-  background-color: rgba(184, 110, 0, 0.13);
+  background-color: rgba(194, 118, 0, 0.13);
   color: var(--warning);
 }
 

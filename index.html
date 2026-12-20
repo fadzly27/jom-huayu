@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jom Huayu — Beginner Mandarin for Work in Malaysia</title>
-  <meta name="description" content="Free beginner-friendly Mandarin learning app for Malaysian job seekers. Learn tones, Pinyin, workplace phrases, interview scripts, and real dialogues with audio." />
-  <meta name="theme-color" content="#0071e3" />
+  <title>Dijaa's Mandarin — Learn Mandarin for Work</title>
+  <meta name="description" content="Personal beginner-friendly Mandarin learning app made for Dijaa." />
+  <meta name="theme-color" content="#d9486b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Jom Huayu" />
+  <meta name="apple-mobile-web-app-title" content="Dijaa Mandarin" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -26,10 +26,10 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)] m-0 leading-tight">Jom Huayu</h1>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full soft-primary">Malaysia</span>
+            <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)] m-0 leading-tight">Dijaa's Mandarin</h1>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full soft-primary">For Dijaa</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] m-0">Beginner Mandarin for Work in Malaysia</p>
+          <p class="text-xs text-[var(--muted-foreground)] m-0">Your step-by-step Mandarin guide for work in Malaysia</p>
         </div>
       </div>
 
@@ -65,10 +65,10 @@
       <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="space-y-1 max-w-md">
-            <span class="text-xs font-semibold soft-success px-2.5 py-1 rounded-full inline-block">Zero → Job-Ready Curriculum</span>
-            <h2 class="text-base font-bold text-[var(--foreground)] pt-1 m-0">Learn Spoken Mandarin Step by Step</h2>
+            <span class="text-xs font-semibold soft-primary px-2.5 py-1 rounded-full inline-block">Hi Dijaa 👋</span>
+            <h2 class="text-base font-bold text-[var(--foreground)] pt-1 m-0">Learn Mandarin Step by Step, Zero Stress</h2>
             <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
-              Designed for anyone in Malaysia starting with zero Mandarin. Listen to real pronunciation, practice job interviews, and build daily habits in 5–10 minutes a day.
+              Made specially for you, Dijaa! Start from zero, tap to hear real pronunciation, and practice 5–10 minutes a day until you feel confident for interviews and work.
             </p>
           </div>
           <div class="text-right shrink-0">
@@ -179,15 +179,15 @@
       <div id="speak-interview" class="speak-sub space-y-5">
         <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
           <div>
-            <span class="text-xs font-semibold soft-success px-2.5 py-1 rounded-full inline-block">30-Second Self-Intro</span>
-            <h2 class="text-base font-bold text-[var(--foreground)] mt-2 mb-0.5">Personalize Your Interview Script</h2>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">Works for any job seeker in Malaysia. Enter your name and career field below.</p>
+            <span class="text-xs font-semibold soft-primary px-2.5 py-1 rounded-full inline-block">Dijaa's 30-Second Intro</span>
+            <h2 class="text-base font-bold text-[var(--foreground)] mt-2 mb-0.5">Your Job Interview Script</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">Ready for your next interview, Dijaa! Pick your career field and tap play to practice line by line.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <label class="space-y-1 block">
               <span class="text-[var(--muted-foreground)] font-medium">Your Name</span>
-              <input id="ivName" type="text" value="" placeholder="e.g. Aiman, Nurul, Mei..."
+              <input id="ivName" type="text" value="Dijaa" placeholder="Dijaa"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
             </label>
             <label class="space-y-1 block">
@@ -850,12 +850,12 @@
     // ==================== RENDER: SPEAK (INTERVIEW + DIALOGUES) ====================
     function buildIntro() {
       const rawName = (document.getElementById("ivName").value || "").trim();
-      const displayName = rawName || "[Your Name]";
+      const displayName = rawName || "Dijaa";
       const field = FIELD_MAP[document.getElementById("ivField").value] || FIELD_MAP.general;
       return [
         {
           label: "1. Greeting & Name",
-          audioKey: "您好，很高兴认识您，我来自马来西亚。",
+          audioKey: "您好，我叫 Dijaa，我来自马来西亚。",
           hanzi: `您好，我叫 ${displayName}，我来自马来西亚。`,
           pinyin: `Nín hǎo, wǒ jiào ${displayName}, wǒ láizì Mǎláixīyà.`,
           guide: `Neen-how, wo jyow ${displayName}, wo lai-dzuh Ma-lai-see-ya.`,
@@ -1023,8 +1023,8 @@
       if (!fcQueue.length) {
         el.innerHTML = `
           <div class="text-center py-6 space-y-3">
-            <div class="text-xl font-bold text-[var(--success)]">Session Complete! 🎉</div>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">You reviewed all cards in this 5-minute deck.</p>
+            <div class="text-xl font-bold text-[var(--success)]">Great job, Dijaa! 🎉</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">You finished this 5-minute deck. Keep it up!</p>
             <button type="button" onclick="initFlashcards()" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
               Start New 10-Card Deck
             </button>
@@ -1113,7 +1113,7 @@
         body.innerHTML = `
           <div class="text-center py-4 space-y-3">
             <div class="text-2xl font-bold text-[var(--primary)]">${quizScore} / ${quizItems.length}</div>
-            <div class="text-sm font-bold text-[var(--foreground)]">${quizScore >= 6 ? "Awesome ear! Keep building your streak." : "Good practice! Every round makes your ear sharper."}</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">${quizScore >= 6 ? "Amazing ear, Dijaa! Keep going! 💪" : "Nice practice, Dijaa! Every round makes your ear sharper."}</div>
             <button type="button" onclick="initQuiz()" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
               New Randomized Quiz
             </button>

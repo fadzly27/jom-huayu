@@ -1,11 +1,11 @@
 {
-  "name": "Jom Huayu — Beginner Mandarin for Work in Malaysia",
-  "short_name": "Jom Huayu",
-  "description": "Free beginner-friendly Mandarin learning app for Malaysian job seekers. Learn tones, Pinyin, workplace phrases, interview scripts, and real dialogues with audio.",
+  "name": "Dijaa's Mandarin — Learn Mandarin for Work",
+  "short_name": "Dijaa Mandarin",
+  "description": "Personal beginner-friendly Mandarin learning app made for Dijaa. Learn tones, Pinyin, workplace phrases, interview scripts, and real dialogues with audio.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f5f7",
-  "theme_color": "#0071e3",
+  "background_color": "#faf7f8",
+  "theme_color": "#d9486b",
   "orientation": "portrait-primary",
   "icons": [
     {
