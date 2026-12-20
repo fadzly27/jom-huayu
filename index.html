@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-2xl mx-auto px-4 py-5 space-y-5">
@@ -61,14 +61,28 @@
 
     <!-- ==================== TAB 1: HOME (ROADMAP & DAILY GOAL) ==================== -->
     <section id="panel-home" class="tab-panel space-y-5">
+      <!-- Daily Motivation Banner for Dijaa -->
+      <div class="p-4 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="dailyGreeting" class="text-xs font-bold soft-primary px-2.5 py-1 rounded-full">Hi Dijaa 🍵</span>
+            <span id="streakBadge" class="text-xs font-semibold soft-success px-2.5 py-1 rounded-full tabular-nums">Day 1 Streak</span>
+            <span id="sessionsBadge" class="text-xs font-semibold bg-[var(--content)] text-[var(--muted-foreground)] px-2.5 py-1 rounded-full tabular-nums">0 practiced</span>
+          </div>
+          <button type="button" onclick="nextMotivation()" class="text-xs font-semibold text-[var(--primary)] bg-transparent border-0 cursor-pointer">
+            ↻ Next Note
+          </button>
+        </div>
+        <p id="dailyQuote" class="text-xs text-[var(--foreground)] m-0 leading-relaxed font-medium"></p>
+      </div>
+
       <!-- Overall Progress Hero -->
       <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="space-y-1 max-w-md">
-            <span class="text-xs font-semibold soft-primary px-2.5 py-1 rounded-full inline-block">Hi Dijaa 👋</span>
-            <h2 class="text-base font-bold text-[var(--foreground)] pt-1 m-0">Learn Mandarin Step by Step, Zero Stress</h2>
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">Learn Mandarin Step by Step, Zero Stress</h2>
             <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
-              Made specially for you, Dijaa! Start from zero, tap to hear real pronunciation, and practice 5–10 minutes a day until you feel confident for interviews and work.
+              Start from zero, tap to hear real pronunciation, and practice 5–10 minutes a day until you feel confident for interviews and work.
             </p>
           </div>
           <div class="text-right shrink-0">
@@ -234,43 +248,81 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: PRACTICE (SMART FLASHCARDS + VOICE QUIZ) ==================== -->
+    <!-- ==================== TAB 5: PRACTICE (4 PRACTICE MODES) ==================== -->
     <section id="panel-practice" class="tab-panel hidden space-y-4">
-      <div class="flex items-center gap-1.5">
-        <button type="button" class="pill-btn practice-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
-                data-sub="flashcards" aria-pressed="true" onclick="switchPracticeSub('flashcards')">Smart Flashcards</button>
-        <button type="button" class="pill-btn practice-pill px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer"
-                data-sub="quiz" aria-pressed="false" onclick="switchPracticeSub('quiz')">Voice Listening Quiz</button>
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" class="pill-btn practice-pill px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+                data-sub="flashcards" aria-pressed="true" onclick="switchPracticeSub('flashcards')">Flashcards</button>
+        <button type="button" class="pill-btn practice-pill px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+                data-sub="quiz" aria-pressed="false" onclick="switchPracticeSub('quiz')">Voice Quiz</button>
+        <button type="button" class="pill-btn practice-pill px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+                data-sub="tone-drill" aria-pressed="false" onclick="switchPracticeSub('tone-drill')">Tone Ear Drill</button>
+        <button type="button" class="pill-btn practice-pill px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+                data-sub="scenarios" aria-pressed="false" onclick="switchPracticeSub('scenarios')">Work Scenarios</button>
       </div>
 
-      <!-- Flashcards -->
+      <!-- 1. Flashcards -->
       <div id="practice-flashcards" class="practice-sub space-y-4">
         <div id="flashcardStage" class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4"></div>
       </div>
 
-      <!-- Voice Quiz -->
+      <!-- 2. Voice Quiz -->
       <div id="practice-quiz" class="practice-sub hidden space-y-4">
         <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-semibold text-[var(--primary)]">Randomized from 56 Phrases</span>
               <h2 class="text-base font-bold text-[var(--foreground)] m-0">Voice Listening Quiz</h2>
             </div>
-            <span id="quizCounter" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold tabular-nums">1 / 8</span>
+            <div class="flex items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)]">
+                <input id="blindEarToggle" type="checkbox" class="accent-[var(--primary)]" onchange="renderQuiz()" />
+                <span>Hide Text</span>
+              </label>
+              <span id="quizCounter" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold tabular-nums">1 / 8</span>
+            </div>
           </div>
           <div id="quizBody" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- 3. Tone Ear Drill -->
+      <div id="practice-tone-drill" class="practice-sub hidden space-y-4">
+        <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-[var(--primary)]">Train Your Ear</span>
+              <h2 class="text-base font-bold text-[var(--foreground)] m-0">Tone Ear Drill</h2>
+            </div>
+            <span id="toneCounter" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold tabular-nums">1 / 8</span>
+          </div>
+          <div id="toneDrillBody" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- 4. Work Scenarios -->
+      <div id="practice-scenarios" class="practice-sub hidden space-y-4">
+        <div class="p-5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-[var(--primary)]">Real Malaysia Situations</span>
+              <h2 class="text-base font-bold text-[var(--foreground)] m-0">What Would You Say?</h2>
+            </div>
+            <span id="scenarioCounter" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold tabular-nums">1 / 6</span>
+          </div>
+          <div id="scenarioBody" class="space-y-4"></div>
         </div>
       </div>
     </section>
 
   </div>
 
-  <!-- Toast for Copy -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+  <!-- Toast for Copy / Encouragement -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 max-w-[90vw] text-center">
     Copied!
   </div>
 
-  <script src="audio/map.js?v=4"></script>
+  <script src="audio/map.js?v=5"></script>
   <script>
     // ==================== REAL MANDARIN MP3 AUDIO ====================
     const AUDIO_FILES = window.AUDIO_FILES || {};
@@ -468,20 +520,202 @@
       { id: "u6", title: "6. Malaysia Life & Roleplay", desc: "Halal lunch, tapau, traffic & 4 mini-dialogues.", cat: "malaysia", action: () => openSpeakMode("dialogues") }
     ];
 
-    // ==================== PERSISTED STATE ====================
-    const STORAGE_KEY = "jom_huayu_preview_v1";
-    let state = { learned: [], saved: [] };
+    // ==================== PERSISTED STATE & MOTIVATION ====================
+    const STORAGE_KEY = "dijaa_mandarin_v1";
+    const DAILY_QUOTES = [
+      "Every expert started at zero, Dijaa. Just 5 minutes today is already a win!",
+      "Don't worry about being perfect — trying in Mandarin already makes interviewers smile, Dijaa!",
+      "Small steps every day beat cramming once a week. You're doing great, Dijaa!",
+      "Your future self will thank you for showing up today. Keep going, Dijaa!",
+      "Even learning 3 new phrases today puts you ahead of yesterday. Jiāyóu, Dijaa!",
+      "Take a deep breath, sip some matcha, and enjoy learning at your own pace, Dijaa.",
+      "Confidence comes from practice, not perfection. One tap at a time, Dijaa!"
+    ];
+
+    const PRACTICE_CHEERS = [
+      "So proud of you, Dijaa! Every practice session makes your ear sharper and your voice more confident.",
+      "Awesome work, Dijaa! Showing up consistently is the real secret — you're getting closer to your dream job!",
+      "Yay, another session done! Even 5 minutes like this builds real memory, Dijaa. Keep it up!",
+      "You're doing amazing, Dijaa! Your Mandarin foundation is getting stronger every single round."
+    ];
+
+    const TONE_DRILL_POOL = [
+      { hanzi: "妈", pinyin: "mā", answer: "Mom (1st tone — flat high)", options: ["Mom (1st tone — flat high)", "Horse (3rd tone — dip & rise)", "Scold (4th tone — sharp drop)", "Numb (2nd tone — rising)"] },
+      { hanzi: "麻", pinyin: "má", answer: "Numb / Hemp (2nd tone — rising)", options: ["Mom (1st tone — flat high)", "Numb / Hemp (2nd tone — rising)", "Horse (3rd tone — dip & rise)", "Scold (4th tone — sharp drop)"] },
+      { hanzi: "马", pinyin: "mǎ", answer: "Horse (3rd tone — dip & rise)", options: ["Mom (1st tone — flat high)", "Numb / Hemp (2nd tone — rising)", "Horse (3rd tone — dip & rise)", "Scold (4th tone — sharp drop)"] },
+      { hanzi: "骂", pinyin: "mà", answer: "Scold (4th tone — sharp drop)", options: ["Mom (1st tone — flat high)", "Numb / Hemp (2nd tone — rising)", "Horse (3rd tone — dip & rise)", "Scold (4th tone — sharp drop)"] },
+      { hanzi: "买", pinyin: "mǎi", answer: "Buy (3rd tone — mǎi)", options: ["Buy (3rd tone — mǎi)", "Sell (4th tone — mài)", "Ask (4th tone — wèn)", "Ten (2nd tone — shí)"] },
+      { hanzi: "卖", pinyin: "mài", answer: "Sell (4th tone — mài)", options: ["Buy (3rd tone — mǎi)", "Sell (4th tone — mài)", "Kiss (3rd tone — wěn)", "Four (4th tone — sì)"] },
+      { hanzi: "问", pinyin: "wèn", answer: "Ask (4th tone — wèn)", options: ["Ask (4th tone — wèn)", "Kiss (3rd tone — wěn)", "Buy (3rd tone — mǎi)", "Mom (1st tone — mā)"] },
+      { hanzi: "吻", pinyin: "wěn", answer: "Kiss (3rd tone — wěn)", options: ["Ask (4th tone — wèn)", "Kiss (3rd tone — wěn)", "Sell (4th tone — mài)", "Horse (3rd tone — mǎ)"] },
+      { hanzi: "十", pinyin: "shí", answer: "Ten / 10 (2nd tone — shí)", options: ["Ten / 10 (2nd tone — shí)", "Four / 4 (4th tone — sì)", "Buy (3rd tone — mǎi)", "Ask (4th tone — wèn)"] },
+      { hanzi: "四", pinyin: "sì", answer: "Four / 4 (4th tone — sì)", options: ["Ten / 10 (2nd tone — shí)", "Four / 4 (4th tone — sì)", "Sell (4th tone — mài)", "Scold (4th tone — mà)"] }
+    ];
+
+    const SCENARIO_POOL = [
+      {
+        situation: "Your interviewer is speaking Mandarin a bit too fast. What is the most polite lifesaver phrase?",
+        answer: "请说慢一点",
+        options: [
+          { hanzi: "请说慢一点", pinyin: "Qǐng shuō màn yīdiǎn", en: "Please speak a bit slower" },
+          { hanzi: "打包", pinyin: "Dǎbāo", en: "Takeaway food" },
+          { hanzi: "吃饭了吗？", pinyin: "Chīfàn le ma?", en: "Have you eaten?" },
+          { hanzi: "买单", pinyin: "Mǎidān", en: "Bill please" }
+        ]
+      },
+      {
+        situation: "Your new colleagues invite you for lunch, and you want to politely share that you eat halal.",
+        answer: "我不吃猪肉，我吃清真",
+        options: [
+          { hanzi: "我不吃猪肉，我吃清真", pinyin: "Wǒ bù chī zhūròu, wǒ chī qīngzhēn", en: "I don't eat pork, I eat halal" },
+          { hanzi: "我随时可以开始上班", pinyin: "Wǒ suíshí kěyǐ kāishǐ shàngbān", en: "I can start anytime" },
+          { hanzi: "我们开会吧", pinyin: "Wǒmen kāihuì ba", en: "Let's have a meeting" },
+          { hanzi: "安全第一", pinyin: "Ānquán dì yī", en: "Safety first" }
+        ]
+      },
+      {
+        situation: "Your boss messages you a task on WhatsApp. Which reply sounds professional and proactive?",
+        answer: "好的，没问题，我马上跟进。",
+        options: [
+          { hanzi: "好的，没问题，我马上跟进。", pinyin: "Hǎo de, méi wèntí, wǒ mǎshàng gēnjìn.", en: "Okay, no problem, I'll follow up right away." },
+          { hanzi: "我听不懂", pinyin: "Wǒ tīng bù dǒng", en: "I don't understand" },
+          { hanzi: "塞车", pinyin: "Sāichē", en: "Traffic jam" },
+          { hanzi: "不客气", pinyin: "Bù kèqi", en: "You're welcome" }
+        ]
+      },
+      {
+        situation: "A client sends a very technical Mandarin message and you want to politely ask to use English or simple Mandarin.",
+        answer: "不好意思，方便用英文或简单华语说吗？",
+        options: [
+          { hanzi: "不好意思，方便用英文或简单华语说吗？", pinyin: "Bù hǎoyìsi, fāngbiàn yòng Yīngwén huò jiǎndān Huáyǔ shuō ma?", en: "Sorry, could we use English or simple Mandarin?" },
+          { hanzi: "谢谢您给我这个面试机会", pinyin: "Xièxie nín gěi wǒ zhège miànshì jīhuì", en: "Thank you for this interview opportunity" },
+          { hanzi: "明天见！", pinyin: "Míngtiān jiàn!", en: "See you tomorrow!" },
+          { hanzi: "早安", pinyin: "Zǎo ān", en: "Good morning" }
+        ]
+      },
+      {
+        situation: "You finished your draft and want to politely ask a senior colleague to help double-check it.",
+        answer: "可以帮我检查一下吗？",
+        options: [
+          { hanzi: "可以帮我检查一下吗？", pinyin: "Kěyǐ bāng wǒ jiǎnchá yīxià ma?", en: "Could you help me double-check this?" },
+          { hanzi: "不要辣 / 少糖", pinyin: "Bù yào là / Shǎo táng", en: "No spicy / Less sugar" },
+          { hanzi: "现在几点？", pinyin: "Xiànzài jǐ diǎn?", en: "What time is it now?" },
+          { hanzi: "加油！", pinyin: "Jiāyóu!", en: "Keep it up!" }
+        ]
+      },
+      {
+        situation: "You aren't feeling well today and need to message your manager to apply for MC (sick leave).",
+        answer: "不好意思，我今天身体不舒服，想请病假。",
+        options: [
+          { hanzi: "不好意思，我今天身体不舒服，想请病假。", pinyin: "Bù hǎoyìsi, wǒ jīntiān shēntǐ bù shūfu, xiǎng qǐng bìngjià.", en: "Sorry, I'm not feeling well today, I'd like to take MC." },
+          { hanzi: "我是应届毕业生", pinyin: "Wǒ shì yīngjiè bìyèshēng", en: "I am a fresh graduate" },
+          { hanzi: "我已经完成了", pinyin: "Wǒ yǐjīng wánchéng le", en: "I have finished it" },
+          { hanzi: "辛苦了", pinyin: "Xīnkǔ le", en: "Good work" }
+        ]
+      },
+      {
+        situation: "You just walked into an interview room and meet the HR Manager. Which greeting is most respectful?",
+        answer: "您好",
+        options: [
+          { hanzi: "您好", pinyin: "Nín hǎo", en: "Hello (Polite)" },
+          { hanzi: "再见", pinyin: "Zàijiàn", en: "Goodbye" },
+          { hanzi: "打包", pinyin: "Dǎbāo", en: "Takeaway" },
+          { hanzi: "请等一下", pinyin: "Qǐng děng yīxià", en: "Please wait a moment" }
+        ]
+      },
+      {
+        situation: "Your teammate worked late with you to finish a deadline. What warm phrase do Malaysians say at the end of the day?",
+        answer: "辛苦了",
+        options: [
+          { hanzi: "辛苦了", pinyin: "Xīnkǔ le", en: "Good work / Thanks for your hard work" },
+          { hanzi: "三千令吉", pinyin: "Sānqiān lìngjí", en: "RM 3,000" },
+          { hanzi: "下个星期", pinyin: "Xià gè xīngqī", en: "Next week" },
+          { hanzi: "这里有一个问题", pinyin: "Zhèlǐ yǒu yīgè wèntí", en: "There is an issue here" }
+        ]
+      }
+    ];
+
+    let state = { learned: [], saved: [], streak: 1, lastVisit: "", sessions: 0 };
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) state = JSON.parse(raw);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jom_huayu_preview_v1");
+      if (raw) state = { ...state, ...JSON.parse(raw) };
     } catch (e) {}
+
+    // Update daily streak on app open
+    const todayStr = new Date().toISOString().slice(0, 10);
+    if (state.lastVisit && state.lastVisit !== todayStr) {
+      const prev = new Date(state.lastVisit);
+      const curr = new Date(todayStr);
+      const diffDays = Math.round((curr - prev) / 86400000);
+      state.streak = diffDays === 1 ? (state.streak || 1) + 1 : 1;
+    } else if (!state.lastVisit) {
+      state.streak = 1;
+    }
+    state.lastVisit = todayStr;
+
     const learned = new Set(state.learned || []);
     const saved = new Set(state.saved || []);
+    let quoteIdx = Math.floor(Math.random() * DAILY_QUOTES.length);
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ learned: [...learned], saved: [...saved] }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          learned: [...learned],
+          saved: [...saved],
+          streak: state.streak,
+          lastVisit: state.lastVisit,
+          sessions: state.sessions || 0
+        }));
       } catch (e) {}
+    }
+    saveState();
+
+    function renderMotivation() {
+      const hr = new Date().getHours();
+      const greet = hr < 12 ? "Good morning, Dijaa 🍵" : hr < 18 ? "Good afternoon, Dijaa 🍵" : "Good evening, Dijaa 🍵";
+      document.getElementById("dailyGreeting").textContent = greet;
+      document.getElementById("streakBadge").textContent = `Day ${state.streak} Streak`;
+      document.getElementById("sessionsBadge").textContent = `${state.sessions || 0} practiced`;
+      document.getElementById("dailyQuote").textContent = DAILY_QUOTES[quoteIdx % DAILY_QUOTES.length];
+    }
+
+    function nextMotivation() {
+      quoteIdx = (quoteIdx + 1) % DAILY_QUOTES.length;
+      renderMotivation();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      setTimeout(() => t.classList.add("opacity-0"), 2100);
+    }
+
+    function recordPracticeSession() {
+      state.sessions = (state.sessions || 0) + 1;
+      saveState();
+      renderMotivation();
+    }
+
+    function getCheerHtml(scoreText, restartFn, btnLabel) {
+      const cheer = PRACTICE_CHEERS[Math.floor(Math.random() * PRACTICE_CHEERS.length)];
+      return `
+        <div class="text-center py-4 space-y-3.5">
+          <div class="text-2xl font-bold text-[var(--primary)]">${scoreText}</div>
+          <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-center">
+            <div class="text-xs font-bold text-[var(--primary)] uppercase tracking-wide">Note for Dijaa 🍵</div>
+            <p class="text-xs text-[var(--foreground)] m-0 leading-relaxed font-medium">${cheer}</p>
+            <button type="button" onclick="speak('加油！', false, this)"
+              class="px-3.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--primary)] cursor-pointer hover:border-[var(--primary)]">
+              🔊 Jiāyóu! (加油!)
+            </button>
+          </div>
+          <button type="button" onclick="${restartFn}"
+            class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+            ${btnLabel}
+          </button>
+        </div>
+      `;
     }
 
     let activeCat = "all";
@@ -499,6 +733,18 @@
     let quizIdx = 0;
     let quizScore = 0;
     let quizLocked = false;
+
+    // Tone drill state
+    let toneItems = [];
+    let toneIdx = 0;
+    let toneScore = 0;
+    let toneLocked = false;
+
+    // Scenario state
+    let scItems = [];
+    let scIdx = 0;
+    let scScore = 0;
+    let scLocked = false;
 
     // ==================== REAL AUDIO PLAYER ====================
     function stopAudio() {
@@ -604,6 +850,8 @@
       document.querySelectorAll(".practice-pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === sub ? "true" : "false"));
       document.querySelectorAll(".practice-sub").forEach(p => p.classList.toggle("hidden", p.id !== `practice-${sub}`));
       if (sub === "quiz" && quizItems.length === 0) initQuiz();
+      if (sub === "tone-drill" && toneItems.length === 0) initToneDrill();
+      if (sub === "scenarios" && scItems.length === 0) initScenarios();
     }
 
     function openPhraseCat(catId) {
@@ -1021,15 +1269,8 @@
     function renderFlashcard() {
       const el = document.getElementById("flashcardStage");
       if (!fcQueue.length) {
-        el.innerHTML = `
-          <div class="text-center py-6 space-y-3">
-            <div class="text-xl font-bold text-[var(--success)]">Great job, Dijaa! 🎉</div>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">You finished this 5-minute deck. Keep it up!</p>
-            <button type="button" onclick="initFlashcards()" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
-              Start New 10-Card Deck
-            </button>
-          </div>
-        `;
+        recordPracticeSession();
+        el.innerHTML = getCheerHtml("10 / 10 Cards Done! 🎉", "initFlashcards()", "Start New 10-Card Deck");
         return;
       }
 
@@ -1109,26 +1350,22 @@
     function renderQuiz() {
       const body = document.getElementById("quizBody");
       if (quizIdx >= quizItems.length) {
+        recordPracticeSession();
         document.getElementById("quizCounter").textContent = "Done";
-        body.innerHTML = `
-          <div class="text-center py-4 space-y-3">
-            <div class="text-2xl font-bold text-[var(--primary)]">${quizScore} / ${quizItems.length}</div>
-            <div class="text-sm font-bold text-[var(--foreground)]">${quizScore >= 6 ? "Amazing ear, Dijaa! Keep going! 💪" : "Nice practice, Dijaa! Every round makes your ear sharper."}</div>
-            <button type="button" onclick="initQuiz()" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
-              New Randomized Quiz
-            </button>
-          </div>
-        `;
+        body.innerHTML = getCheerHtml(`${quizScore} / ${quizItems.length}`, "initQuiz()", "New Randomized Quiz");
         return;
       }
 
       const q = quizItems[quizIdx];
+      const blind = document.getElementById("blindEarToggle") && document.getElementById("blindEarToggle").checked;
       document.getElementById("quizCounter").textContent = `${quizIdx + 1} / ${quizItems.length}`;
       body.innerHTML = `
         <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] text-center space-y-2.5">
-          <div class="text-xs text-[var(--muted-foreground)]">Listen and pick the right meaning</div>
-          <div class="text-xl font-bold text-[var(--foreground)]">${q.item.pinyin}</div>
-          <div class="text-sm text-[var(--muted-foreground)]">${q.item.hanzi}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${blind ? "Blind Ear Mode: listen carefully and pick the meaning" : "Listen and pick the right meaning"}</div>
+          ${blind ? `<div class="text-lg font-bold text-[var(--primary)]">🎧 Tap Listen</div>` : `
+            <div class="text-xl font-bold text-[var(--foreground)]">${q.item.pinyin}</div>
+            <div class="text-sm text-[var(--muted-foreground)]">${q.item.hanzi}</div>
+          `}
           <div class="flex items-center justify-center gap-2 pt-1">
             <button type="button" onclick="speak('${q.item.hanzi}', false, this)" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">🔊 Listen</button>
             <button type="button" onclick="speak('${q.item.hanzi}', true, this)" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🐢 Slow</button>
@@ -1182,11 +1419,155 @@
       renderQuiz();
     }
 
+    // ==================== PRACTICE MODE 3: TONE EAR DRILL ====================
+    function initToneDrill() {
+      toneItems = shuffle(TONE_DRILL_POOL).slice(0, 8).map(t => ({
+        ...t,
+        shuffledOpts: shuffle(t.options)
+      }));
+      toneIdx = 0;
+      toneScore = 0;
+      toneLocked = false;
+      renderToneDrill();
+    }
+
+    function renderToneDrill() {
+      const body = document.getElementById("toneDrillBody");
+      if (toneIdx >= toneItems.length) {
+        recordPracticeSession();
+        document.getElementById("toneCounter").textContent = "Done";
+        body.innerHTML = getCheerHtml(`${toneScore} / ${toneItems.length}`, "initToneDrill()", "Practice Tones Again");
+        return;
+      }
+      const t = toneItems[toneIdx];
+      document.getElementById("toneCounter").textContent = `${toneIdx + 1} / ${toneItems.length}`;
+      body.innerHTML = `
+        <div class="p-5 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] text-center space-y-3">
+          <div class="text-xs text-[var(--muted-foreground)]">Listen to the tone and pick the exact word</div>
+          <div class="flex items-center justify-center gap-2">
+            <button type="button" onclick="speak('${t.hanzi}', false, this)" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">🔊 Play Sound</button>
+            <button type="button" onclick="speak('${t.hanzi}', true, this)" class="px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🐢 Slow</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          ${t.shuffledOpts.map((opt, i) => `
+            <button type="button" onclick="answerTone(${i})"
+              class="t-opt text-left px-4 py-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)] transition">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div id="toneNext" class="hidden flex items-center justify-between gap-2 pt-1">
+          <span id="toneFb" class="text-xs font-bold"></span>
+          <button type="button" onclick="nextTone()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Next →</button>
+        </div>
+      `;
+    }
+
+    function answerTone(i) {
+      if (toneLocked) return;
+      toneLocked = true;
+      const t = toneItems[toneIdx];
+      const chosen = t.shuffledOpts[i];
+      const ok = chosen === t.answer;
+      if (ok) toneScore += 1;
+
+      document.querySelectorAll(".t-opt").forEach((btn, idx) => {
+        btn.disabled = true;
+        if (t.shuffledOpts[idx] === t.answer) btn.classList.add("soft-success", "border-[var(--success)]");
+        else if (idx === i) btn.classList.add("soft-error", "border-[var(--error)]");
+      });
+
+      const fb = document.getElementById("toneFb");
+      fb.textContent = ok ? `✓ Spot on! (${t.pinyin} ${t.hanzi})` : `✗ That was ${t.pinyin} (${t.hanzi})`;
+      fb.style.color = ok ? "var(--success)" : "var(--warning)";
+      document.getElementById("toneNext").classList.remove("hidden");
+    }
+
+    function nextTone() {
+      toneIdx += 1;
+      toneLocked = false;
+      renderToneDrill();
+    }
+
+    // ==================== PRACTICE MODE 4: WORK SCENARIOS ====================
+    function initScenarios() {
+      scItems = shuffle(SCENARIO_POOL).slice(0, 6).map(s => ({
+        ...s,
+        shuffledOpts: shuffle(s.options)
+      }));
+      scIdx = 0;
+      scScore = 0;
+      scLocked = false;
+      renderScenario();
+    }
+
+    function renderScenario() {
+      const body = document.getElementById("scenarioBody");
+      if (scIdx >= scItems.length) {
+        recordPracticeSession();
+        document.getElementById("scenarioCounter").textContent = "Done";
+        body.innerHTML = getCheerHtml(`${scScore} / ${scItems.length}`, "initScenarios()", "New Scenario Set");
+        return;
+      }
+      const s = scItems[scIdx];
+      document.getElementById("scenarioCounter").textContent = `${scIdx + 1} / ${scItems.length}`;
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+          <div class="text-xs font-bold text-[var(--primary)]">Situation</div>
+          <div class="text-sm font-semibold text-[var(--foreground)] leading-relaxed">${s.situation}</div>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          ${s.shuffledOpts.map((opt, i) => `
+            <div class="sc-opt flex items-center justify-between gap-2 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] transition">
+              <button type="button" onclick="answerScenario(${i})" class="flex-1 text-left bg-transparent border-0 cursor-pointer space-y-0.5 p-0">
+                <div class="text-xs font-bold text-[var(--foreground)]">${opt.pinyin}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${opt.hanzi}</div>
+              </button>
+              <button type="button" onclick="speak('${opt.hanzi}', true, this)" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer shrink-0">🔊</button>
+            </div>
+          `).join("")}
+        </div>
+        <div id="scNext" class="hidden flex items-center justify-between gap-2 pt-1">
+          <span id="scFb" class="text-xs font-bold"></span>
+          <button type="button" onclick="nextScenario()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Next →</button>
+        </div>
+      `;
+    }
+
+    function answerScenario(i) {
+      if (scLocked) return;
+      scLocked = true;
+      const s = scItems[scIdx];
+      const chosen = s.shuffledOpts[i];
+      const ok = chosen.hanzi === s.answer;
+      if (ok) scScore += 1;
+
+      document.querySelectorAll(".sc-opt").forEach((box, idx) => {
+        const opt = s.shuffledOpts[idx];
+        if (opt.hanzi === s.answer) box.classList.add("soft-success", "border-[var(--success)]");
+        else if (idx === i) box.classList.add("soft-error", "border-[var(--error)]");
+      });
+
+      const correctObj = s.options.find(o => o.hanzi === s.answer);
+      const fb = document.getElementById("scFb");
+      fb.textContent = ok ? `✓ Great choice! ("${correctObj.en}")` : `✗ Best reply: "${correctObj.en}"`;
+      fb.style.color = ok ? "var(--success)" : "var(--warning)";
+      document.getElementById("scNext").classList.remove("hidden");
+    }
+
+    function nextScenario() {
+      scIdx += 1;
+      scLocked = false;
+      renderScenario();
+    }
+
     // ==================== EVENTS & INIT ====================
     document.getElementById("phraseSearch").addEventListener("input", renderPhrases);
     document.getElementById("ivName").addEventListener("input", renderInterview);
     document.getElementById("ivField").addEventListener("change", renderInterview);
 
+    renderMotivation();
     renderBasics();
     renderCategoryPills();
     renderPhrases();
